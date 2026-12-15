@@ -50,4 +50,4 @@ public/sw*.js
 public/workbox-*.js
 
 # Copilot
-skills/system
+/skills/system
