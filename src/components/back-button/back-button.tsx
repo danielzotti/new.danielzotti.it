@@ -10,13 +10,18 @@ import { getLocaleFromPathname, localizePath } from "src/i18n";
 interface BackButtonProps {
   path: string;
   text?: string;
+  className?: string;
 }
 
-export const BackButton = ({ path, text = "Go back" }: BackButtonProps) => {
+export const BackButton = ({
+  path,
+  text = "Go back",
+  className,
+}: BackButtonProps) => {
   const pathname = usePathname() || "/";
   const locale = getLocaleFromPathname(pathname);
   return (
-    <div className={styles.back}>
+    <div className={`${styles.back} ${className || ""}`}>
       <Link href={localizePath(path, locale)}>
         {" "}
         <FontAwesomeIcon icon={faArrowLeft} /> {text}

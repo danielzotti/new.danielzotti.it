@@ -4,7 +4,7 @@ import { BackButton } from "src/components/back-button/back-button";
 import { config } from "src/config";
 import { Locale } from "src/i18n";
 import { getTranslations } from "next-intl/server";
-import { Footer } from "src/components/footer/footer";
+import styles from "./page.module.scss";
 
 export const dynamic = "force-static";
 
@@ -49,7 +49,11 @@ export default async function AmbigramPage(props: {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <AmbigramWrapper>
-        <BackButton path={config.urls.projects} text={t("title")} />
+        <BackButton
+          path={config.urls.projects}
+          text={t("title")}
+          className={styles.backButtonContainer}
+        />
         <AmbigramIntro locale={locale} />
       </AmbigramWrapper>
     </>

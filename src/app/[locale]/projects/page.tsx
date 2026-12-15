@@ -189,35 +189,6 @@ export default async function ProjectsPage(props: {
       target: "_blank" as const,
       date: "2014-06-20",
     },
-    {
-      title: teaserTitles("techBlackboard"),
-      url: "http://projects.danielzotti.it/lavagna-tecnologica",
-      description: teasers("techBlackboard"),
-      tags: ["website", "angularjs", "funny"],
-      target: "_blank" as const,
-      date: "2010-11-01",
-    },
-    {
-      title: teaserTitles("days11111"),
-      description: teasers("days11111"),
-      url: "http://projects.danielzotti.it/undicimilacentoundici",
-      tags: ["website", "angularjs", "countdown"],
-      target: "_blank" as const,
-    },
-    {
-      title: teaserTitles("christmasAperitif"),
-      description: teasers("christmasAperitif"),
-      url: "http://projects.danielzotti.it/aperitivoine3-natale",
-      tags: ["website", "angularjs", "countdown"],
-      target: "_blank" as const,
-    },
-    {
-      title: teaserTitles("carnivalAperitif"),
-      description: teasers("carnivalAperitif"),
-      url: "http://projects.danielzotti.it/aperitivoine3-carnevale",
-      tags: ["website", "angularjs", "countdown"],
-      target: "_blank" as const,
-    },
   ];
 
   return (

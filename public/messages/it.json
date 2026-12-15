@@ -152,11 +152,7 @@
       "qrCodeGenerator": "Generatore QR Code",
       "ambigram": "L'ambigramma di Daniel",
       "wedding": "Il mio matrimonio",
-      "blinking": "Blinking",
-      "techBlackboard": "Lavagna tecnologica",
-      "days11111": "11.111 giorni di vita",
-      "christmasAperitif": "Aperitivo di Natale",
-      "carnivalAperitif": "Aperitivo di Carnevale"
+      "blinking": "Blinking"
     },
     "teaserDescriptions": {
       "fatturaElettronicaViewerPdf": "Un'estensione Chrome per visualizzare le Fatture Elettroniche sul proprio dispositivo in modo semplice e sicuro.",
@@ -170,11 +166,7 @@
       "qrCodeGenerator": "Un semplice generatore di QR Code",
       "ambigram": "Un progetto grafico ispirato agli ambigrammi a mezza rotazione",
       "wedding": "Il sito che ho creato per il mio matrimonio.",
-      "blinking": "Un sito che crea un effetto parallasse basato sul movimento del mouse per simulare profondità.",
-      "techBlackboard": "Avrei voluto avere questo sito quando andavo alle elementari.",
-      "days11111": "Ti sei mai chiesto quando compirai 11.111 giorni di vita? Ora puoi calcolarlo!",
-      "christmasAperitif": "Un semplice countdown per un evento natalizio che ho organizzato in Area Science Park!",
-      "carnivalAperitif": "Un semplice countdown per un evento che ho organizzato in Area Science Park!"
+      "blinking": "Un sito che crea un effetto parallasse basato sul movimento del mouse per simulare profondità."
     },
     "ambigram": {
       "title": "L'ambigramma di Daniel",
