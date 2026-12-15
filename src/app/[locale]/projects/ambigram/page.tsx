@@ -4,6 +4,7 @@ import { BackButton } from "src/components/back-button/back-button";
 import { config } from "src/config";
 import { Locale } from "src/i18n";
 import { getTranslations } from "next-intl/server";
+import { Footer } from "src/components/footer/footer";
 
 export const dynamic = "force-static";
 
@@ -18,24 +19,27 @@ export default async function AmbigramPage(props: {
 }) {
   const { locale } = await props.params;
   const t = await getTranslations({ locale, namespace: "projects" });
-  const ambigram = await getTranslations({ locale, namespace: "projects.ambigram" });
+  const ambigram = await getTranslations({
+    locale,
+    namespace: "projects.ambigram",
+  });
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": ambigram("jsonLdName"),
-    "operatingSystem": "Web",
-    "applicationCategory": "DesignApplication",
-    "browserRequirements": "Requires HTML5, CSS3, JavaScript",
-    "offers": {
+    name: ambigram("jsonLdName"),
+    operatingSystem: "Web",
+    applicationCategory: "DesignApplication",
+    browserRequirements: "Requires HTML5, CSS3, JavaScript",
+    offers: {
       "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "EUR"
+      price: "0",
+      priceCurrency: "EUR",
     },
-    "author": {
+    author: {
       "@type": "Person",
-      "name": "Daniel Zotti"
+      name: "Daniel Zotti",
     },
-    "description": ambigram("jsonLdDescription")
+    description: ambigram("jsonLdDescription"),
   };
 
   return (

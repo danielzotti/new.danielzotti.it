@@ -3,8 +3,10 @@
 import { isHalloween } from "../../../utils/halloween";
 import styles from "./halloween.module.scss";
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 
 export const Halloween = () => {
+  const t = useTranslations("easterEggs.halloween");
   const [isActive, setIsActive] = useState<boolean>(false);
   const flashRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -56,6 +58,7 @@ export const Halloween = () => {
       return;
     }
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsActive(true);
     setTimeout(() => {
       scheduleNextFlash(true);
@@ -77,7 +80,7 @@ export const Halloween = () => {
         <>
           <div ref={wrapperRef} className={styles.wrapper}>
             <button className={styles.text} onClick={toggleHalloween}>
-              Click here to end Halloween effect
+              {t("deactivate")}
             </button>
           </div>
           <div ref={flashRef} className={styles.flash}></div>

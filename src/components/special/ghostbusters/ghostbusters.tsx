@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { TransitionEventHandler } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import {
   getGhostbustersStorageDay,
   GHOSTBUSTERS_MANUAL_ACTIVATION_DATE_KEY,
@@ -25,6 +26,7 @@ type Position = { x: number; y: number };
 type BeamPhase = "idle" | "active" | "hit" | "miss";
 
 export const Ghostbusters = () => {
+  const t = useTranslations("easterEggs.ghostbusters");
   const [isActive, setIsActive] = useState<boolean>(false);
   const [isManualMode, setIsManualMode] = useState<boolean>(false);
   const [isGhostbustersDayDialogOpen, setIsGhostbustersDayDialogOpen] =
@@ -726,7 +728,7 @@ export const Ghostbusters = () => {
           >
             <Image
               src="/static/ghostbusters/ghostbusters-logo.svg"
-              alt="Ghostbusters logo"
+              alt={t("logoAlt")}
               width={86}
               height={86}
               className={styles.dialogLogo}
@@ -734,17 +736,15 @@ export const Ghostbusters = () => {
               unoptimized
             />
             <h2 id="ghostbusters-day-title" className={styles.dialogTitle}>
-              Today is Ghostbusters Day!
+              {t("dialogTitle")}
             </h2>
-            <p className={styles.dialogText}>
-              Ready to catch Slimer? Press OK to fire up the proton beam.
-            </p>
+            <p className={styles.dialogText}>{t("dialogText")}</p>
             <button
               type="button"
               className={styles.dialogButton}
               onClick={handleGhostbustersDayDialogConfirm}
             >
-              Ok
+              {t("confirm")}
             </button>
           </div>
         </div>
@@ -756,7 +756,7 @@ export const Ghostbusters = () => {
             <div
               role="button"
               tabIndex={0}
-              aria-label="Spara il raggio protone su Slimer"
+              aria-label={t("shootAria")}
               className={styles.clickOverlay}
               onClick={handleScreenClick}
               onKeyDown={(e) => {
@@ -775,7 +775,7 @@ export const Ghostbusters = () => {
 
           {!isCaught && (
             <button
-              aria-label="Cattura Slimer"
+              aria-label={t("catchAria")}
               className={`${styles.slimer} ${isCatching ? styles.catching : ""}`}
               style={{
                 left: `${pos.x}px`,
@@ -783,7 +783,7 @@ export const Ghostbusters = () => {
                 transform: `scale(${scale})`,
               }}
             >
-              <SlimerSvg />
+              <SlimerSvg alt={t("slimerAlt")} />
             </button>
           )}
 
@@ -800,14 +800,14 @@ export const Ghostbusters = () => {
               }}
               onTransitionEnd={onTrapTransitionEnd}
             >
-              <TrapSvg />
+              <TrapSvg alt={t("trapAlt")} />
             </div>
           )}
 
           {isCaught && (
             <div className={styles.buttonContainer}>
               <button className={styles.releaseBtn} onClick={releaseSlimer}>
-                👻 Release Slimer
+                👻 {t("release")}
               </button>
             </div>
           )}
@@ -818,7 +818,7 @@ export const Ghostbusters = () => {
                 className={styles.deactivateBtn}
                 onClick={deactivateGhostbustersMode}
               >
-                ✕ Disable Ghostbusters mode
+                ✕ {t("disable")}
               </button>
             </div>
           )}
@@ -828,11 +828,11 @@ export const Ghostbusters = () => {
   );
 };
 
-const SlimerSvg = () => (
+const SlimerSvg = ({ alt }: { alt: string }) => (
   // Original viewBox 388×531 → doubled to 110×150 px
   <Image
     src="/static/ghostbusters/slimer.svg"
-    alt="Slimer"
+    alt={alt}
     width={110}
     height={150}
     draggable={false}
@@ -840,11 +840,11 @@ const SlimerSvg = () => (
   />
 );
 
-const TrapSvg = () => (
+const TrapSvg = ({ alt }: { alt: string }) => (
   // Original viewBox 500×325 → doubled to 280×182 px
   <Image
     src="/static/ghostbusters/trap.svg"
-    alt="Ghostbusters Trap"
+    alt={alt}
     width={280}
     height={182}
     draggable={false}
@@ -1049,4 +1049,3 @@ const ProtonBeam = ({
     </svg>
   );
 };
-

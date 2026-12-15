@@ -1,5 +1,59 @@
-@use "@scss/common";
+@use "@scss/variables";
 
-.articles {
-  @extend .teaser-list;
+.blogContainer {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 6vw, 70px);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 800px;
+}
+
+.headerTag {
+  font-family: var(--font-family-title, sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--accent-secondary);
+  text-transform: uppercase;
+}
+
+.title {
+  font-family: var(--font-family-display, sans-serif);
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.description {
+  font-size: clamp(16px, 1.8vw, 20px);
+  line-height: 1.6;
+  color: var(--text-muted-color);
+  margin: 0;
+}
+
+.articlesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(20px, 3vw, 32px);
+
+  @media (min-width: variables.$container-md-min) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.featuredWrapper {
+  @media (min-width: 768px) {
+    grid-column: 1 / -1;
+  }
+}
+
+.articleWrapper {
+  display: flex;
 }

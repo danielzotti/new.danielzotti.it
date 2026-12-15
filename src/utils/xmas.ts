@@ -1,19 +1,9 @@
 import { DateTime } from "luxon";
 
-export function isHalloween(): boolean {
-  const month = DateTime.now().month;
-  const day = DateTime.now().day;
-
-  const halloweenMonth = 10;
-  const halloweenDay = 31;
-
-  return month === halloweenMonth && day === halloweenDay;
-}
-
 export function isXmasTime(): boolean {
   const year = new Date().getUTCFullYear();
   const month = new Date().getUTCMonth();
-  const isDecember = month === 11;
+  const isDecember = month === 7;
   const isJanuary = month === 0;
   const now = DateTime.now();
 

@@ -17,7 +17,7 @@ export const AmbigramWrapper = ({ children }: AmbigramWrapperProps) => {
 
   useEffect(() => {
     const adjustRatio = 0.75;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+
     setStartOffset((scrollContentRef.current?.offsetTop || 0) * adjustRatio);
 
     window.addEventListener("resize", () => {
@@ -36,7 +36,7 @@ export const AmbigramWrapper = ({ children }: AmbigramWrapperProps) => {
           startOffset={startOffset}
         />
       </div>
-      <Footer />
+      {/* <Footer /> */}
     </div>
   );
 };

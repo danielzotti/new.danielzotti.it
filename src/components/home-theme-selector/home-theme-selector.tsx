@@ -16,16 +16,22 @@ export const HomeThemeSelector = () => {
     en: {
       darkAlt: "Icon of Darth Vader representing the dark theme",
       lightAlt: "Icon of Yoda representing the light theme",
+      darkButton: "Activate dark theme",
+      lightButton: "Activate light theme",
       osPrefix: "...or let the OS",
       osDecide: "decide",
       osSuffix: "for you!",
+      osButton: "Use operating system default theme",
     },
     it: {
       darkAlt: "Icona di Darth Vader che rappresenta il tema scuro",
       lightAlt: "Icona di Yoda che rappresenta il tema chiaro",
+      darkButton: "Attiva tema scuro",
+      lightButton: "Attiva tema chiaro",
       osPrefix: "...oppure lascia che il sistema operativo",
       osDecide: "decida",
       osSuffix: "per te!",
+      osButton: "Usa tema predefinito del sistema operativo",
     },
   };
   const t = (key: keyof (typeof labels)["en"]) => labels[locale][key];
@@ -34,10 +40,18 @@ export const HomeThemeSelector = () => {
   return (
     <>
       <div className={`dz-home-theme-selector ${styles.buttonsContainer}`}>
-        <button className={styles.button} onClick={() => toggleTheme("dark")}>
+        <button
+          className={styles.button}
+          onClick={() => toggleTheme("dark")}
+          aria-label={t("darkButton")}
+        >
           <Image src={darthVader} alt={t("darkAlt")} />
         </button>
-        <button className={styles.button} onClick={() => toggleTheme("light")}>
+        <button
+          className={styles.button}
+          onClick={() => toggleTheme("light")}
+          aria-label={t("lightButton")}
+        >
           <Image src={yoda} alt={t("lightAlt")} />
         </button>
       </div>
@@ -46,6 +60,7 @@ export const HomeThemeSelector = () => {
         <button
           className={styles.osDefault}
           onClick={() => toggleTheme("os default")}
+          aria-label={t("osButton")}
         >
           {t("osDecide")}
         </button>{" "}

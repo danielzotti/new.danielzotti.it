@@ -1,38 +1,52 @@
 @use "@scss/variables";
-@use "@scss/common";
-@use "@scss/mixins/button";
-@use "@scss/mixins/drop-shadow";
 
 .buttonsContainer {
   display: flex;
-  gap: variables.$margin-default;
+  gap: clamp(16px, 3vw, 32px);
   justify-content: center;
+  align-items: center;
+  margin: 24px 0;
 }
 
 .button {
-  @include button.reset;
-  @include drop-shadow.border(1px, white);
-  transition: transform var(--transition-duration) ease-in-out;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-lg);
+  padding: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s var(--transition-smooth);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 
-  &:hover,
-  &:focus,
-  &:active {
-    transform: rotate(-3deg);
-    @include drop-shadow.border(1px, var(--accent-color));
+  &:hover {
+    border-color: var(--accent-secondary);
+    box-shadow: 0 12px 36px rgba(0, 212, 255, 0.3);
+    transform: translateY(-6px) scale(1.03);
   }
 
   img {
-    width: clamp(120px, 25vw, 300px);
+    width: clamp(100px, 18vw, 180px);
+    height: auto;
     max-width: initial;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4));
   }
 }
 
 .osDefault {
-  background-color: transparent;
-  border-top: 0;
-  border-left: 0;
-  border-right: 0;
-  padding: 0;
-  cursor: var(--cursor-pointer);
-  @extend .link;
+  background: transparent;
+  border: none;
+  border-bottom: 2px dashed var(--accent-secondary);
+  color: var(--accent-secondary);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  padding: 0 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-bottom-style: solid;
+  }
 }

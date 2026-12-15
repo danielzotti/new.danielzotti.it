@@ -1,0 +1,164 @@
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: clamp(16px, 2vw, 24px);
+  width: 100%;
+
+  @media (min-width: 600px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.tiltWrapper {
+  width: 100%;
+  height: 100%;
+}
+
+.statCard {
+  position: relative;
+  height: 100%;
+  min-height: 190px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: var(--border-radius-lg);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.4);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+
+    .cardBackdropGlow {
+      opacity: 0.18;
+    }
+  }
+
+  &.accent-cyan {
+    --card-accent: #00d4ff;
+    &:hover {
+      border-color: rgba(0, 212, 255, 0.5);
+      box-shadow: 0 20px 40px -10px rgba(0, 212, 255, 0.25);
+    }
+  }
+
+  &.accent-magenta {
+    --card-accent: #ff5277;
+    &:hover {
+      border-color: rgba(255, 82, 119, 0.5);
+      box-shadow: 0 20px 40px -10px rgba(255, 82, 119, 0.25);
+    }
+  }
+
+  &.accent-amber {
+    --card-accent: #ffd159;
+    &:hover {
+      border-color: rgba(255, 209, 89, 0.5);
+      box-shadow: 0 20px 40px -10px rgba(255, 209, 89, 0.25);
+    }
+  }
+
+  &.accent-violet {
+    --card-accent: #6c63ff;
+    &:hover {
+      border-color: rgba(108, 99, 255, 0.5);
+      box-shadow: 0 20px 40px -10px rgba(108, 99, 255, 0.25);
+    }
+  }
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--card-accent, #00d4ff);
+  box-shadow: 0 0 10px var(--card-accent, #00d4ff);
+  animation: beacon-pulse 2s infinite ease-in-out;
+}
+
+.cardIndex {
+  font-family: var(--font-family-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted-color);
+  letter-spacing: 0.15em;
+}
+
+.numberWrapper {
+  margin: 4px 0 12px 0;
+}
+
+.statNumber {
+  font-family: var(--font-family-display, sans-serif);
+  font-size: clamp(38px, 4vw, 56px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--card-accent, var(--text-color-secondary));
+  text-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.cardFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.statLabel {
+  margin: 0;
+  font-family: var(--font-family-title, sans-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-color-secondary);
+  line-height: 1.25;
+}
+
+.statDesc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-muted-color);
+}
+
+.cardBackdropGlow {
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: var(--card-accent, #00d4ff);
+  filter: blur(40px);
+  opacity: 0.05;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+@keyframes beacon-pulse {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}

@@ -8,6 +8,8 @@ import { Metadata } from "next";
 import { buildMetadata } from "src/utils/metadata";
 import { localizePath } from "src/i18n";
 import { getTranslations } from "next-intl/server";
+import { GradientText } from "src/components/gradient-text/gradient-text";
+import { ScrollReveal } from "src/components/scroll-reveal/scroll-reveal";
 
 export const dynamic = "force-static";
 
@@ -42,23 +44,85 @@ export default async function OpenSourcePage(props: {
       DateTime.fromISO(a.created_at ?? "").toMillis(),
   );
 
+  const openSourceUrl = `${config.baseUrl}${localizePath(config.urls.openSource, locale as "en" | "it")}`;
+
+  const openSourceCollectionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: t("title"),
+    description: t("description"),
+    url: openSourceUrl,
+    mainEntityOfPage: openSourceUrl,
+    inLanguage: locale,
+    author: {
+      "@type": "Person",
+      "@id": `${config.baseUrl}/#person`,
+      name: "Daniel Zotti",
+    },
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: `${config.baseUrl}${localizePath("/", locale as "en" | "it")}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: t("title"),
+        item: openSourceUrl,
+      },
+    ],
+  };
+
   return (
     <>
-      <h1>{t("title")}</h1>
-      <p className={styles.description}>{t("description")}</p>
-      <div className={styles.repos}>
-        {sortedRepos.map((repo) => (
-          <Teaser
-            title={repo.humanName}
-            url={localizePath(
-              `${config.urls.openSource}/${repo.slug}`,
-              locale as "en" | "it",
-            )}
-            key={repo.name}
-            description={repo.description ?? undefined}
-            date={repo.created_at ?? undefined}
-          />
-        ))}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(openSourceCollectionJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <div className={styles.openSourcePage}>
+        <ScrollReveal direction="up">
+          <header className={styles.header}>
+            <span className={styles.headerTag}>{t("headerTag")}</span>
+            <h1 className={styles.title}>
+              <GradientText gradient="hero">{t("title")}</GradientText>
+            </h1>
+            <p className={styles.description}>{t("description")}</p>
+          </header>
+        </ScrollReveal>
+
+        <div className={styles.reposGrid}>
+          {sortedRepos.map((repo, index) => (
+            <ScrollReveal
+              key={repo.name}
+              direction="up"
+              delayMs={index * 50}
+              className={styles.repoWrapper}
+            >
+              <Teaser
+                title={repo.humanName}
+                url={localizePath(
+                  `${config.urls.openSource}/${repo.slug}`,
+                  locale as "en" | "it",
+                )}
+                tags={repo.topics}
+                description={repo.description ?? undefined}
+                date={repo.created_at ?? undefined}
+                readMoreLabel={t("viewRepo")}
+              />
+            </ScrollReveal>
+          ))}
+        </div>
       </div>
     </>
   );

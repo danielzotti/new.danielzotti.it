@@ -1,5 +1,6 @@
 @use "@scss/variables";
 @use "@scss/mixins/drop-shadow";
+@use "@scss/mixins/typography";
 
 .pageContainer {
   &>h1 {
@@ -139,6 +140,10 @@
   background-color: var(--card-bg-color, rgba(255, 255, 255, 0.05));
   border: 1px solid var(--text-muted-color, rgba(255, 255, 255, 0.1));
   border-radius: var(--border-radius);
+
+  a {
+    @include typography.textLink();
+  }
 
   h3 {
     margin-top: 0;

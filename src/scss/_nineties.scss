@@ -6,31 +6,128 @@
 
   @include theme.nineties;
 
-  ::selection {
-    background: blue;
-    color: white;
+  // ==========================================
+  // 1. GLOBAL 90S RESET: FONTS, CORNERS, ANIMATIONS, GLOWS
+  // ==========================================
+
+  // Fonts everywhere: classic pixelated serif
+  &,
+  p,
+  span,
+  div,
+  li,
+  a,
+  small,
+  input,
+  textarea,
+  button {
+    font-family: "times-pixelated", "Times New Roman", Times, serif !important;
   }
 
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  [class*="title"],
+  [class*="Title"],
+  [class*="heading"],
+  [class*="Heading"],
+  [class*="heroName"],
+  [class*="name"],
+  [class*="Name"] {
+    font-family: "times-pixelated", "Times New Roman", Times, serif !important;
+  }
+
+  // Remove ALL animations and transitions
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  // Remove ALL transforms on hover/focus
+  *:hover,
+  *:focus {
+    transform: none !important;
+  }
+
+  // Remove ALL modern glow effects, box shadows, blurs
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-radius: 0 !important;
+  }
+
+  // Hide modern ambient glows, blobs, spotlights, and lines
+  [class*="blobOne"],
+  [class*="blobTwo"],
+  [class*="blobThree"],
+  [class*="blobContainer"],
+  [class*="gridOverlay"],
+  [class*="avatarGlowRing"],
+  [class*="spotlightGlow"],
+  [class*="spotlightContainer"],
+  [class*="cardHoverGlow"],
+  [class*="cardBackdropGlow"],
+  [class*="glowLine"] {
+    display: none !important;
+  }
+
+  // Hide noise background overlay
+  div[style*="noiseFilter"] {
+    display: none !important;
+  }
+
+  // Reset modern gradient text clips and make sure text is solid and visible
+  .gradient-text,
+  .gradient-text-stage,
+  .gradient-text-code,
+  [class*="gradient-text"],
+  [class*="gradient"] {
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    background-clip: unset !important;
+    -webkit-text-fill-color: inherit !important;
+    color: inherit !important;
+  }
+
+  // Selection
+  ::selection {
+    background: blue !important;
+    color: white !important;
+  }
+
+  // Pixelated images & videos
   img,
   video {
     image-rendering: pixelated;
     filter: url(#pixelate);
-    transform: rotate(
-      0deg
-    ); // Fix for Safari! Without this rule, it hides the images (I don't know why)
+    transform: rotate(0deg);
+    border-radius: 0 !important;
   }
 
+  // Links: classic 90s blue underline
   a {
-    color: var(--link-color);
-    text-decoration: underline;
-    border: none;
+    color: #0000ee !important;
+    text-decoration: underline !important;
+    border: none !important;
+
+    &:visited {
+      color: #551a8b !important;
+    }
 
     &:hover,
     &:focus,
     &:active {
-      text-decoration-line: underline;
-      color: var(--link-color);
-      cursor: var(--cursor-pointer);
+      text-decoration-line: underline !important;
+      color: #ff0000 !important;
+      cursor: var(--cursor-pointer) !important;
     }
   }
 
@@ -38,87 +135,430 @@
     font-size: 1em;
   }
 
-  .dz-navbar__items {
-    background-image: var(--90s-background-image);
+  // Reveal elements immediately (no scroll animations)
+  .scroll-reveal-container {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 
+  // TiltCard reset (no 3D transform, no glare)
+  [class*="tiltWrapper"],
+  [class*="cvTilt"],
+  [class*="isFeaturedTilt"] {
+    transform: none !important;
+
+    & > div {
+      transform: none !important;
+    }
+
+    div[style*="radial-gradient"] {
+      display: none !important;
+    }
+  }
+
+  // ==========================================
+  // 2. HERO BANNER (SPACE JAM STYLE)
+  // ==========================================
   .dz-home-banner {
-    background-image: var(--90s-background-image);
-  }
+    background-image: var(--90s-background-image) !important;
+    color: #ffffff !important;
 
-  .dz-home__content {
-    overflow: hidden;
-
-    & > div:first-child > h2 {
-      animation: marquee 10s linear infinite;
+    [class*="heroContent"] {
+      gap: 16px !important;
     }
-  }
 
-  .dz-home__section-list {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .dz-home__cv {
-    &:hover,
-    &:focus,
-    &:active {
-      outline: none;
+    [class*="heroName"] {
+      color: #ffff00 !important;
+      -webkit-text-fill-color: #ffff00 !important;
+      text-shadow: 3px 3px 0px #ff0000 !important; // Retro dual-tone 90s title
     }
-  }
 
-  .dz-home-theme-selector {
-    & > button {
-      filter: none;
+    [class*="introTagRow"],
+    [class*="introTag"] {
+      color: #00ffff !important;
+      font-size: 14px !important;
+    }
 
-      &:hover,
-      &:focus,
-      &:active {
-        filter: none;
+    [class*="tagSeparator"] {
+      color: #ffffff !important;
+    }
+
+    [class*="awardPill"] {
+      background: #000080 !important;
+      color: #ffff00 !important;
+      border: 2px outset #ffffff !important;
+    }
+
+    [class*="roleContainer"],
+    [class*="typewriter"] {
+      color: #00ff00 !important;
+      -webkit-text-fill-color: #00ff00 !important;
+    }
+
+    [class*="heroSubtext"] {
+      color: #ffffff !important;
+    }
+
+    // Status pill: beveled Windows 95 box
+    [class*="statusPill"] {
+      background: #c0c0c0 !important;
+      border: 2px inset #ffffff !important;
+      color: #000000 !important;
+      transform: none !important;
+
+      [class*="statusText"] {
+        color: #000000 !important;
+      }
+
+      [class*="statusDot"] {
+        background: #008000 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
       }
     }
-  }
 
-  .dz-section-teaser {
-    & > div:first-child {
-      display: none;
+    // Avatar: square with 3D beveled picture frame
+    [class*="avatarWrapper"] {
+      transform: none !important;
+      &:hover {
+        transform: none !important;
+      }
     }
 
-    &:hover,
-    &:focus,
-    &:active {
-      outline: none;
+    [class*="avatarCircle"] {
+      border: 3px outset #ffffff !important;
+      background: #000000 !important;
+      border-radius: 0 !important;
+    }
+
+    // Floating badges: fixed Windows 95 beveled labels
+    [class*="badgeCoder"],
+    [class*="badgeImproviser"],
+    [class*="badgeShiftati"] {
+      background: #c0c0c0 !important;
+      color: #000000 !important;
+      border: 2px outset #ffffff !important;
+      border-radius: 0 !important;
+      transform: none !important;
     }
   }
 
-  .dz-teaser {
-    border: 2px solid var(--accent-color);
-
-    &:hover,
-    &:focus,
-    &:active {
-      outline: none;
-    }
-  }
-
+  // ==========================================
+  // 3. NAVBAR
+  // ==========================================
   .dz-navbar {
-    background-image: var(--90s-background-image);
+    background-image: var(--90s-background-image) !important;
+    padding: 0 !important;
+    border-bottom: 2px solid #ffffff !important;
 
-    a {
-      color: var(--navbar-text-color);
+    [class*="navContainer"] {
+      background: #c0c0c0 !important;
+      border: 2px outset #ffffff !important;
+      border-radius: 0 !important;
+      max-width: 100% !important;
 
-      &.active {
-        background-color: var(--navbar-text-color);
-        color: var(--navbar-bg-color);
+      [class*="logoText"] {
+        color: #000080 !important;
+        -webkit-text-fill-color: #000080 !important;
+        font-size: 16px !important;
+      }
+
+      [class*="navItem"] {
+        color: #000080 !important;
+        border-radius: 0 !important;
+        text-decoration: underline !important;
+
+        &:hover {
+          background: #d4d4d4 !important;
+          color: #0000ee !important;
+        }
+
+        &[class*="navItemActive"] {
+          background: #000080 !important;
+          color: #ffffff !important;
+          text-decoration: none !important;
+        }
+      }
+
+      [class*="activeIndicator"] {
+        display: none !important;
       }
     }
   }
 
+  // ==========================================
+  // 4. BUTTONS & CONTROLS (WINDOWS 95 STYLE)
+  // ==========================================
+  button,
+  [class*="exploreBtn"],
+  [class*="secondaryBtn"],
+  [class*="btn"],
+  .dz-home-theme-selector button,
+  .dz-navbar button {
+    background: #c0c0c0 !important;
+    color: #000000 !important;
+    border: 2px outset #ffffff !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    font-weight: bold !important;
+    transform: none !important;
+
+    &::before,
+    &::after {
+      display: none !important;
+    }
+
+    &:hover,
+    &:focus {
+      background: #d4d4d4 !important;
+      color: #000000 !important;
+      border: 2px outset #ffffff !important;
+      transform: none !important;
+      filter: none !important;
+    }
+
+    &:active {
+      border-style: inset !important;
+    }
+  }
+
+  // ==========================================
+  // 5. MARQUEE TICKER (RETRO BANNER)
+  // ==========================================
+  [class*="marqueeWrapper"] {
+    background: #ffff00 !important;
+    border-top: 2px solid #000080 !important;
+    border-bottom: 2px solid #000080 !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    border-radius: 0 !important;
+
+    [class*="pill"] {
+      color: #000000 !important;
+      font-weight: bold !important;
+      transform: none !important;
+    }
+
+    [class*="star"] {
+      color: #ff0000 !important;
+      text-shadow: none !important;
+    }
+  }
+
+  // ==========================================
+  // 6. CARDS & CONTAINERS (BEVELED 90S BOXES)
+  // ==========================================
+  [class*="splitCard"],
+  [class*="statCard"],
+  [class*="teaserContainer"],
+  [class*="cvCard"],
+  [class*="socialCard"],
+  .dz-teaser,
+  .dz-section-teaser,
+  [class*="quoteBlock"],
+  [class*="infoBox"],
+  .interactive-card,
+  .glass-surface,
+  [class*="wrapper"] {
+    background: #c0c0c0 !important;
+    border: 2px outset #ffffff !important;
+    border-radius: 0 !important;
+    color: #000000 !important;
+    transform: none !important;
+
+    &:hover {
+      transform: none !important;
+      border-color: #ffffff !important;
+      background: #c0c0c0 !important;
+      color: #000000 !important;
+    }
+
+    &::before,
+    &::after {
+      display: none !important;
+    }
+
+    [class*="cardTitle"],
+    [class*="title"],
+    [class*="statLabel"],
+    [class*="cardHeader"] {
+      color: #000080 !important;
+    }
+
+    [class*="cardRoleTag"],
+    [class*="subtitle"],
+    [class*="statDesc"],
+    [class*="cardIndex"],
+    [class*="indexBadge"] {
+      color: #333333 !important;
+    }
+
+    [class*="cardHeaderIcon"],
+    [class*="iconCircle"],
+    [class*="iconContainer"],
+    [class*="arrowCircle"] {
+      border: 2px inset #ffffff !important;
+      background: #ffffff !important;
+      color: #000080 !important;
+      border-radius: 0 !important;
+      transform: none !important;
+
+      svg {
+        fill: #000080 !important;
+        color: #000080 !important;
+      }
+    }
+  }
+
+  [class*="statNumber"] {
+    color: #000080 !important;
+    text-shadow: none !important;
+  }
+
+  [class*="liveDot"] {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  [class*="techPill"] {
+    background: #ffffff !important;
+    border: 1px solid #000000 !important;
+    color: #000000 !important;
+    border-radius: 0 !important;
+    transform: none !important;
+
+    &:hover {
+      background: #ffffff !important;
+      color: #000000 !important;
+      transform: none !important;
+    }
+  }
+
+  [class*="cvImageHolder"] {
+    background: #000000 !important;
+    border: 2px inset #ffffff !important;
+    border-radius: 0 !important;
+  }
+
+  [class*="cvBadge"] {
+    background: #000080 !important;
+    color: #ffff00 !important;
+    border: 1px solid #ffff00 !important;
+    border-radius: 0 !important;
+  }
+
+  [class*="cvLabelRow"] {
+    background: #c0c0c0 !important;
+    border-top: 2px inset #ffffff !important;
+
+    [class*="cvLabelText"] {
+      color: #000080 !important;
+    }
+  }
+
+  [class*="featuredBadge"] {
+    background: #ffff00 !important;
+    border: 1px solid #000000 !important;
+    color: #000000 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  // ==========================================
+  // 7. SECTION HEADERS & SUBPAGE HEADERS
+  // ==========================================
+  [class*="sectionHeader"],
+  [class*="header"] {
+    background: #c0c0c0 !important;
+    border: 2px outset #ffffff !important;
+    padding: 16px 20px !important;
+    box-sizing: border-box !important;
+
+    [class*="sectionTag"],
+    [class*="headerTag"] {
+      color: #ff0000 !important;
+      font-weight: bold !important;
+      letter-spacing: 0.15em !important;
+    }
+
+    [class*="sectionTitle"],
+    [class*="splitHeading"],
+    [class*="title"] {
+      color: #000080 !important;
+      -webkit-text-fill-color: #000080 !important;
+      text-shadow: 2px 2px 0px #ffff00 !important;
+    }
+
+    [class*="description"],
+    [class*="subtitle"] {
+      color: #000000 !important;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  [class*="sectionTitle"],
+  [class*="splitHeading"],
+  [class*="title"] {
+    color: #000080 !important;
+    -webkit-text-fill-color: #000080 !important;
+    text-shadow: 2px 2px 0px #ffff00 !important;
+  }
+
+  // ==========================================
+  // 8. CODE BLOCKS & PRE
+  // ==========================================
+  pre,
+  code {
+    font-family: "times-pixelated", monospace !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 2px inset #ffffff !important;
+    border-radius: 0 !important;
+  }
+
+  // ==========================================
+  // 9. FOOTER
+  // ==========================================
   .dz-footer {
-    background-image: var(--90s-background-image);
+    background-image: var(--90s-background-image) !important;
+    border-top: 3px ridge #ffffff !important;
+
+    [class*="name"] {
+      color: #ffff00 !important;
+      -webkit-text-fill-color: #ffff00 !important;
+      text-shadow: 2px 2px 0px #ff0000 !important;
+    }
+
+    [class*="role"] {
+      color: #00ffff !important;
+    }
+
+    [class*="description"] {
+      color: #ffffff !important;
+    }
+
+    [class*="socialBtn"] {
+      background: #c0c0c0 !important;
+      border: 2px outset #ffffff !important;
+      color: #000000 !important;
+      border-radius: 0 !important;
+      transform: none !important;
+    }
 
     a {
-      color: var(--footer-text-color);
+      color: #ffff00 !important;
+      text-decoration: underline !important;
+
+      &:hover {
+        color: #ff0000 !important;
+      }
     }
   }
 }

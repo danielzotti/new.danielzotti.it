@@ -26,7 +26,7 @@ html.konami-crt-active {
   }
 }
 
-html.konami-crt-active body > div {
+html.konami-crt-active body #main-content {
   filter: contrast(0.86) saturate(0.8) brightness(0.95) sepia(0.2) hue-rotate(16deg);
 }
 

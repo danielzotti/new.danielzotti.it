@@ -1,11 +1,8 @@
 "use client";
 
-import "src/scss/_variables-css.scss";
-import "src/scss/styles.scss";
 import Link from "next/link";
 import styles from "./not-found.module.scss";
 import { Navbar } from "src/components/navbar/navbar";
-import { HeadFonts } from "src/components/head-fonts/head-fonts";
 import { ThemeContextProvider } from "src/providers/theme-context-provider";
 import { useTranslations } from "next-intl";
 import { localizePath } from "src/i18n";
@@ -24,7 +21,6 @@ export default function NotFoundError() {
 
   return (
     <ThemeContextProvider>
-      <HeadFonts />
       <Navbar />
       <div className={styles.notFound}>
         <div className={styles.detective}>{t("detective")}</div>

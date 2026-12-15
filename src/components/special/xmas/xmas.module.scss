@@ -1,3 +1,4 @@
+@use "sass:math";
 @use "@scss/variables";
 
 .stopBtn {
@@ -5,7 +6,7 @@
   z-index: 51;
   aspect-ratio: 1;
   display: flex;
-  padding: 0;
+  padding: 0 !important;
 
   bottom: var(--margin-medium);
   right: var(--margin-medium);
@@ -38,6 +39,7 @@
 .stopBtnLayers {
   height: 100%;
   width: 100%;
+  padding:0;
 }
 
 // Snow credits to: https://codepen.io/keithclark/pen/DjXzBw
@@ -52,8 +54,8 @@ $snowflakeBlue: 212;
 $grad: ();
 
 @for $i from 0 to $d {
-  $v: random(4) + 2;
-  $a: random(5) * 0.1 + 0.5;
+  $v: math.random(4) + 2;
+  $a: math.random(5) * 0.1 + 0.5;
   $grad:
     $grad,
     radial-gradient(
@@ -62,9 +64,9 @@ $grad: ();
         $v +
         px
         at
-        (random($w - $v * 2) + $v) +
+        (math.random($w - $v * 2) + $v) +
         px
-        (random($w - $v * 2) + $v) +
+        (math.random($w - $v * 2) + $v) +
         px,
       rgba($snowflakeRed, $snowflakeGreen, $snowflakeBlue, $a) 50%,
       rgba(0, 0, 0, 0)

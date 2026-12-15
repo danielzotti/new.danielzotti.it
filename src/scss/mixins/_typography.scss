@@ -2,3 +2,24 @@
   border-left: 10px solid var(--accent-color);
   padding-left: 20px;
 }
+
+@mixin textLink() {
+  color: var(--accent-secondary);
+  font-weight: 600;
+  border-bottom: 1px dashed var(--accent-secondary);
+  transition:
+    color var(--transition-duration) ease,
+    border-color var(--transition-duration) ease,
+    border-bottom-style var(--transition-duration) ease;
+
+  &:hover,
+  &:focus {
+    color: var(--accent-secondary);
+    border-bottom-style: solid;
+  }
+
+  &:has(img) {
+    border-bottom: none;
+  }
+}
+

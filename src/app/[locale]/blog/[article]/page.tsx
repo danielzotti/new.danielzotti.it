@@ -58,44 +58,95 @@ export default async function ArticlePage(props: {
   }
 
   const { tags, date } = metadata;
-
-   const blogJsonLd = {
-     "@context": "https://schema.org",
-     "@type": "BlogPosting",
-     "headline": metadata.title,
-     "description": metadata.description,
-     "datePublished": metadata.date,
-     "url": `${config.baseUrl}${localizePath(`/blog/${params.article}`, params.locale as "en" | "it")}`,
-    "author": {
-      "@type": "Person",
-      "name": "Daniel Zotti",
-      "url": config.baseUrl
-    },
-    "publisher": {
-      "@type": "Person",
-      "name": "Daniel Zotti",
-      "url": config.baseUrl
-    }
+  const articleUrl = `${config.baseUrl}${localizePath(`/blog/${params.article}`, params.locale as "en" | "it")}`;
+  const personEntity = {
+    "@type": "Person",
+    "@id": `${config.baseUrl}/#person`,
+    name: "Daniel Zotti",
+    url: config.baseUrl,
   };
 
-  return (
-    <>
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: metadata.title,
+    description: metadata.description,
+    datePublished: metadata.date,
+    dateModified: metadata.date,
+    url: articleUrl,
+    mainEntityOfPage: articleUrl,
+    inLanguage: params.locale,
+    author: personEntity,
+    publisher: personEntity,
+    keywords: tags?.length ? tags.map((tag) => tag.trim()).join(", ") : undefined,
+  };
+
+  const techArticleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: metadata.title,
+    description: metadata.description,
+    datePublished: metadata.date,
+    dateModified: metadata.date,
+    url: articleUrl,
+    mainEntityOfPage: articleUrl,
+    inLanguage: params.locale,
+    author: personEntity,
+    publisher: personEntity,
+    keywords: tags?.length ? tags.map((tag) => tag.trim()).join(", ") : undefined,
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: params.locale === "en" ? "Home" : "Home",
+        item: `${config.baseUrl}${localizePath("/", params.locale as "en" | "it")}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: params.locale === "en" ? "Blog" : "Blog",
+        item: `${config.baseUrl}${localizePath("/blog", params.locale as "en" | "it")}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: metadata.title,
+        item: articleUrl,
+      },
+    ],
+  };
+
+   return (
+     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(techArticleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <BackButton path={config.urls.blog} text={backText} />
       <div className={styles.contentWrapper}>
         <div className={styles.metadata}>
            {date && (
              <div className={styles.date}>
-               <FontAwesomeIcon icon={faCalendar} />
+               <FontAwesomeIcon icon={faCalendar} aria-label="Published date" />
                &nbsp;{toFormattedDate(date, params.locale as "en" | "it")}
              </div>
            )}
           {tags?.length > 0 && (
             <div className={styles.tags}>
-              <FontAwesomeIcon icon={faTags} />
+              <FontAwesomeIcon icon={faTags} aria-label="Tags" />
               &nbsp;{tags.map((t) => t.trim()).join(", ")}
             </div>
           )}

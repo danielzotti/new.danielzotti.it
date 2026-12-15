@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import styles from "./konami-crt.module.scss";
 
 const KONAMI_CODE = [
@@ -33,8 +34,14 @@ const isEditableTarget = (target: EventTarget | null): boolean => {
 };
 
 export const KonamiCrt = () => {
+  const t = useTranslations("easterEggs.konamiCrt");
+  const locale = useLocale();
   const [isActive, setIsActive] = useState(false);
   const codeIndexRef = useRef(0);
+  const historyLink =
+    locale === "it"
+      ? "https://it.wikipedia.org/wiki/Codice_Konami"
+      : "https://en.wikipedia.org/wiki/Konami_Code";
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -76,21 +83,21 @@ export const KonamiCrt = () => {
 
   return (
     <div className={styles.banner} role="status" aria-live="polite">
-      <p className={styles.title}>You hit the Konami code!</p>
+      <p className={styles.title}>{t("title")}</p>
       <a
         className={styles.link}
-        href="https://en.wikipedia.org/wiki/Konami_Code"
+        href={historyLink}
         target="_blank"
         rel="noreferrer"
       >
-        Discover the history of the Konami Code
+        {t("historyLink")}
       </a>
       <button
         className={styles.deactivateButton}
         type="button"
         onClick={() => setIsActive(false)}
       >
-        Deactivate CRT effect
+        {t("deactivate")}
       </button>
     </div>
   );

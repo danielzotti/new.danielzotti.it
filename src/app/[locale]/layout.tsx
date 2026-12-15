@@ -1,7 +1,8 @@
 import { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
+import { LocaleClientExtras } from "src/components/locale-client-extras/locale-client-extras";
 import { supportedLocales } from "src/i18n";
 
 export function generateStaticParams() {
@@ -22,11 +23,12 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  // Get messages for the locale
-  const messages = await getMessages();
+  setRequestLocale(locale);
+  const messages = await getMessages({ locale });
 
   return (
-    <NextIntlClientProvider messages={messages}>
+    <NextIntlClientProvider locale={locale} messages={messages}>
+      <LocaleClientExtras />
       {children}
     </NextIntlClientProvider>
   );

@@ -1,9 +1,14 @@
 @use "@scss/variables";
 @use "@scss/mixins/drop-shadow";
+@use "@scss/mixins/typography";
 
 .pageContainer {
   &>h1 {
     margin-top: 0;
+  }
+
+  p a {
+    @include typography.textLink();
   }
 }
 

@@ -58,8 +58,40 @@ const withPWA = withPWAInit({
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   reactCompiler: true,
+  outputFileTracingIncludes: {
+    "/*": ["./src/contents/**/*"],
+    "/\\[locale\\]/projects/ambigram": [
+      "./src/app/*/projects/ambigram/*.md",
+    ],
+    "/\\[locale\\]/projects/ascii-smuggler": [
+      "./src/app/*/projects/ascii-smuggler/*.md",
+    ],
+  },
+  async headers() {
+    return [
+      {
+        source:
+          "/((?!_next/static|_next/image|static/|cv/|favicon.ico|sitemap.xml|robots.txt|manifest.json|sw.js|workbox-|swe-worker-).*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=0, must-revalidate",
+          },
+        ],
+      },
+      {
+        source: "/sw.js",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-cache, no-store, must-revalidate",
+          },
+        ],
+      },
+    ];
+  },
   images: {
-    unoptimized: true,
+    formats: ["image/avif", "image/webp"],
   },
   experimental: {
     mcpServer: true,

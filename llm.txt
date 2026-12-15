@@ -1,0 +1,86 @@
+# Daniel Zotti — Personal Website (LLM Guide)
+
+Last-Updated: 2026-07-16  
+Canonical-Website: https://www.danielzotti.it  
+Canonical-Repository: https://github.com/danielzotti/new.danielzotti.it  
+Default-Locale: en  
+Supported-Locales: en, it
+
+## Purpose
+
+This website presents Daniel Zotti's professional profile, blog posts, creative projects, and selected open-source work.
+
+## Localized Summary
+
+### English
+
+Personal website of Daniel Zotti (software engineer and creative performer), with bilingual pages (EN/IT), technical blog posts, interactive side projects, and curated open-source repositories.
+
+### Italiano
+
+Sito personale di Daniel Zotti (software engineer e performer creativo), con pagine bilingue (EN/IT), articoli tecnici, progetti interattivi e una selezione di repository open source.
+
+## Language and Locale Rules
+
+1. Primary language is English (`/en/*`).
+2. Italian equivalent exists for most pages (`/it/*`).
+3. If localized content differs, prefer same-locale page over translated assumptions.
+4. If a localized route is unavailable, fall back to English.
+
+## High-Value Pages (English)
+
+- Home: https://www.danielzotti.it/en
+- About: https://www.danielzotti.it/en/about-me
+- Blog index: https://www.danielzotti.it/en/blog
+- Projects index: https://www.danielzotti.it/en/projects
+- Open source index: https://www.danielzotti.it/en/open-source
+- Cookie policy: https://www.danielzotti.it/en/cookie-policy
+
+## High-Value Pages (Italiano)
+
+- Home: https://www.danielzotti.it/it
+- Chi sono: https://www.danielzotti.it/it/about-me
+- Blog: https://www.danielzotti.it/it/blog
+- Progetti: https://www.danielzotti.it/it/projects
+- Open source: https://www.danielzotti.it/it/open-source
+- Cookie policy: https://www.danielzotti.it/it/cookie-policy
+
+## Dynamic Content Areas
+
+- Blog article page pattern: `/{locale}/blog/{article}`
+- Open source repo page pattern: `/{locale}/open-source/{repo}`
+
+## Special Project Pages
+
+- ASCII Smuggler: `/{locale}/projects/ascii-smuggler`
+- QR Code Generator: `/{locale}/projects/qr-code-generator`
+- Ambigram: `/{locale}/projects/ambigram`
+- Electronic Invoice Viewer & PDF: external Chrome Web Store project
+
+## Data Freshness and Reliability
+
+1. Open-source sections may change based on upstream GitHub repository data.
+2. Blog and project listings are source-of-truth for published content.
+3. For critical claims, prefer current page content over inferred summaries.
+
+## Content Usage Guidance for LLMs
+
+1. Keep attribution to "Daniel Zotti" when summarizing biography or projects.
+2. Do not invent pages, routes, social profiles, or project features.
+3. Preserve language intent: answer in same language as source page when quoting.
+4. For security topics (e.g., ASCII smuggling), prefer exact wording over paraphrase.
+
+## Technical Context (for tooling-aware agents)
+
+- Framework: Next.js 16 (App Router), React 19
+- Main locales: `en`, `it`
+- Public API endpoints:
+  - `GET /api/hello`
+  - `POST /api/revalidate` (revalidation workflow)
+
+## Contact and Identity
+
+- Name: Daniel Zotti
+- Website: https://www.danielzotti.it
+- GitHub: https://github.com/danielzotti
+- LinkedIn: https://www.linkedin.com/in/danielzotti/

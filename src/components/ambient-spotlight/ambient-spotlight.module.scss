@@ -1,0 +1,32 @@
+.spotlightContainer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.spotlightGlow {
+  position: absolute;
+  top: -250px;
+  left: -250px;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(108, 99, 255, 0.14) 0%,
+    rgba(0, 212, 255, 0.08) 35%,
+    rgba(255, 82, 119, 0.03) 60%,
+    transparent 75%
+  );
+  filter: blur(40px);
+  will-change: transform;
+  pointer-events: none;
+  opacity: 0.85;
+  transition: opacity 0.5s ease;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}

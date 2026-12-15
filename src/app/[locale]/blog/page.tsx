@@ -6,6 +6,8 @@ import { Metadata } from "next";
 import { localizePath } from "src/i18n";
 import { buildMetadata } from "src/utils/metadata";
 import { getTranslations } from "next-intl/server";
+import { GradientText } from "src/components/gradient-text/gradient-text";
+import { ScrollReveal } from "src/components/scroll-reveal/scroll-reveal";
 
 export async function generateMetadata(props: {
   params: Promise<{ locale: string }>;
@@ -33,25 +35,46 @@ export default async function BlogPage(props: {
 }) {
   const { locale } = await props.params;
   const t = await getTranslations({ locale, namespace: "blog" });
-  const articleMetadataList = getArticleMetadataList(locale as "en" | "it").sort((a, b) =>
-    a.date > b.date ? -1 : 1,
-  );
+  const articleMetadataList = getArticleMetadataList(
+    locale as "en" | "it",
+  ).sort((a, b) => (a.date > b.date ? -1 : 1));
+
   return (
-    <>
-      <h1>{t("title")}</h1>
-      <p className={styles.description}>{t("description")}</p>
-      <div className={styles.articles}>
-        {articleMetadataList.map(({ slug, title, description, date, tags }) => (
-          <Teaser
-            key={slug}
-            title={title}
-            url={localizePath(`${config.urls.blog}/${slug}`, locale as "en" | "it")}
-            tags={tags}
-            date={date}
-            description={description}
-          />
-        ))}
+    <div className={styles.blogContainer}>
+      <ScrollReveal direction="up">
+        <header className={styles.header}>
+          <span className={styles.headerTag}>{t("headerTag")}</span>
+          <h1 className={styles.title}>
+            <GradientText gradient="hero">{t("title")}</GradientText>
+          </h1>
+          <p className={styles.description}>{t("description")}</p>
+        </header>
+      </ScrollReveal>
+
+      <div className={styles.articlesGrid}>
+        {articleMetadataList.map(
+          ({ slug, title, description, date, tags }, index) => (
+            <ScrollReveal
+              key={slug}
+              direction="up"
+              delayMs={index * 60}
+              className={styles.articleWrapper}
+            >
+              <Teaser
+                title={title}
+                url={localizePath(
+                  `${config.urls.blog}/${slug}`,
+                  locale as "en" | "it",
+                )}
+                tags={tags}
+                date={date}
+                description={description}
+                readMoreLabel={t("readArticle")}
+              />
+            </ScrollReveal>
+          ),
+        )}
       </div>
-    </>
+    </div>
   );
 }

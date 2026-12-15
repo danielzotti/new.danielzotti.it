@@ -20,13 +20,15 @@ export const buildMetadata = ({
     alt?: string;
   };
 }): Metadata => {
-  const canonical = `${config.baseUrl}${localizePath(path, locale)}`;
+  const localizedPath = localizePath(path, locale);
+  const canonical = `${config.baseUrl}${localizedPath}`;
   const languages = Object.fromEntries(
     supportedLocales.map((supportedLocale) => [
       supportedLocale,
       `${config.baseUrl}${localizePath(path, supportedLocale)}`,
     ]),
   );
+  const isHome = path === "/" || path === "";
 
   return {
     title,

@@ -2,35 +2,43 @@ import "src/scss/_variables-css.scss";
 import "src/scss/styles.scss";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import { ReactNode } from "react";
-import { HeadFonts } from "src/components/head-fonts/head-fonts";
 import { Offline } from "src/components/offline/offline";
 import Pwa from "src/components/pwa/pwa";
 import { config } from "src/config";
-import HotjarAnalytics from "../components/hotjar-analytics/hotjar-analytics";
-import { AprilsFool } from "../components/special/aprils-fool/aprils-fool";
-import { Halloween } from "../components/special/halloween/halloween";
 import styles from "./layout.module.scss";
 import { GoogleAnalytics } from "src/components/google-analytics/google-analytics";
 import { config as configFa } from "@fortawesome/fontawesome-svg-core";
-import { Welcome } from "src/components/welcome/welcome";
-import { Cookie } from "src/components/cookie/cookie";
+import { RootClientExtras } from "src/components/root-client-extras/root-client-extras";
 import { ThemeContextProvider } from "src/providers/theme-context-provider";
-import { SvgFilters } from "src/components/svg-filters/svg-filters";
-import { Nineties } from "src/components/nineties/nineties";
 import { Metadata, Viewport } from "next";
-import { Xmas } from "src/components/special/xmas/xmas";
-import { ValentinesDay } from "src/components/special/valentines-day/valentines-day";
-import { WomensDay } from "src/components/special/womens-day/womens-day";
-import { Easter } from "src/components/special/easter/easter";
-import { PieDay } from "src/components/special/pie-day/pie-day";
-import { KonamiCrt } from "../components/special/konami-crt/konami-crt";
-import { Ghostbusters } from "src/components/special/ghostbusters/ghostbusters";
+import { Syne, Space_Grotesk, Inter } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import { defaultLocale, isLocale, type Locale } from "src/i18n";
 import { getMarkdownContentByPath } from "src/utils/markdown";
+import { SkipToMain } from "src/components/skip-to-main/skip-to-main";
+import { NoiseBg } from "src/components/noise-bg/noise-bg";
+import { Navbar } from "src/components/navbar/navbar";
 
 configFa.autoAddCss = false;
+
+const syne = Syne({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["700", "800"],
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["300", "400", "500", "600", "700"],
+});
 
 export const viewport: Viewport = {
   themeColor: config.themeColor,
@@ -68,9 +76,6 @@ export const metadata: Metadata = {
     site: config.twitterId,
   },
   manifest: config.manifest,
-  robots: {
-    index: true,
-  },
 };
 
 export default async function RootLayout({
@@ -80,38 +85,42 @@ export default async function RootLayout({
   const htmlLang: Locale = isLocale(locale) ? locale : defaultLocale;
   const messages = await getMessages();
   const cookiePolicyPath = `${config.folders.contents}/cookie-policy.md`;
-  const cookiePolicyContent = getMarkdownContentByPath(cookiePolicyPath, htmlLang);
+  const cookiePolicyContent = getMarkdownContentByPath(
+    cookiePolicyPath,
+    htmlLang,
+  );
 
   return (
-    <html lang={htmlLang} suppressHydrationWarning>
+    <html
+      lang={htmlLang}
+      suppressHydrationWarning
+      style={{
+        ["--font-family-display" as string]: syne.style.fontFamily,
+        ["--font-family-title" as string]: spaceGrotesk.style.fontFamily,
+        ["--font-family-text" as string]: inter.style.fontFamily,
+      }}
+    >
       <head>
-        <HeadFonts />
         <GoogleAnalytics />
-        <HotjarAnalytics />
       </head>
-      <body>
-        <NextIntlClientProvider messages={messages}>
-          <SvgFilters />
-          <Nineties />
-          <Xmas />
-          <ValentinesDay />
-          <WomensDay />
-          <Easter />
-          <Halloween />
-          <AprilsFool />
-          <PieDay />
-          <Ghostbusters />
-          <KonamiCrt />
-          <ThemeContextProvider>
-            <main className={styles.mainContent}>
-              {children}
-              <Offline />
-            </main>
-            <Pwa />
-            <Welcome />
-            <Cookie policyContent={cookiePolicyContent} />
-          </ThemeContextProvider>
-        </NextIntlClientProvider>
+      <body
+        className={`${syne.className} ${spaceGrotesk.className} ${inter.className}`}
+      >
+        <SkipToMain />
+        <div className="nolan-imax-frame">
+          <NextIntlClientProvider messages={messages}>
+            <ThemeContextProvider>
+              <Navbar />
+              <main className={styles.mainContent} id="main-content">
+                {children}
+                <Offline />
+              </main>
+              <Pwa />
+              <NoiseBg />
+              <RootClientExtras cookiePolicyContent={cookiePolicyContent} />
+            </ThemeContextProvider>
+          </NextIntlClientProvider>
+        </div>
       </body>
     </html>
   );

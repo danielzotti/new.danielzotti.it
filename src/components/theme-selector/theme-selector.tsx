@@ -9,13 +9,18 @@ import {
   faHeart,
 } from "@fortawesome/free-solid-svg-icons";
 import { ThemeContext } from "src/providers/theme-context-provider";
+import { useTranslations } from "next-intl";
 
 export const ThemeSelector = () => {
   const { theme, toggleTheme } = useContext(ThemeContext);
+  const t = useTranslations("themeSelector");
+  const themeLabel = t(`themes.${theme}`);
+  const title = t("title", { theme: themeLabel });
 
   return (
     <button
-      title={`Selected theme is ${theme}. Click to change it!`}
+      title={title}
+      aria-label={title}
       onClick={() => toggleTheme()}
       className={styles.themeSelector}
     >

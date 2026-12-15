@@ -1,18 +1,15 @@
-@import "variables";
+@use "variables" as *;
 
-@import "reset";
-@import "base";
-@import "common";
-@import "icons";
+@use "reset" as *;
+@use "base" as *;
+@use "common" as *;
+@use "icons" as *;
+@use "animations" as *;
+@use "effects" as *;
 
-@import "layout";
+@use "layout" as *;
 
-@import "nineties";
-@import "konami-crt";
-
-.page-content-container,
-.dz-navbar__items a,
-.videoprofile {
-  rotate: 0deg;
-  transition: rotate 0.75s ease-in-out 0.2s;
-}
+@use "nineties" as *;
+@use "konami-crt" as *;
+@use "nolan-imax" as *;
+@use "aprils-fool" as *;

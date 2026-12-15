@@ -9,10 +9,14 @@ export const AppVersion = () => {
     <a
       href={config.github.repo}
       target="_blank"
+      rel="noopener noreferrer"
       className={styles.version}
       title="View it on GitHub"
     >
-      <FontAwesomeIcon icon={faGithub} /> v{packageJson.version}
+      <span className={styles.icon}>
+        <FontAwesomeIcon icon={faGithub} />
+      </span>
+      <span className={styles.text}>v{packageJson.version}</span>
     </a>
   );
 };

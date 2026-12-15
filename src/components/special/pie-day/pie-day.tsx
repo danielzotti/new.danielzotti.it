@@ -6,6 +6,7 @@ import { DateTime } from "luxon";
 import pieNumber from "public/static/pie-day/pie-day-number.svg";
 import pieText from "public/static/pie-day/pie-day-text.svg";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 const isPieDay = (): boolean => {
   const month = DateTime.now().month;
@@ -18,6 +19,7 @@ const isPieDay = (): boolean => {
 };
 
 export const PieDay = () => {
+  const t = useTranslations("easterEggs.pieDay");
   const [isActive, setIsActive] = useState<boolean>(false);
   const [face, setFace] = useState<"heads" | "tails" | "">("");
 
@@ -58,17 +60,18 @@ export const PieDay = () => {
         <>
           <button
             className={styles.close}
-            title="Hide pie coin!"
+            title={t("hideCoin")}
+            aria-label={t("hideCoin")}
             onClick={togglePieDay}
           >
             &times;
           </button>
           <div className={`${styles.coin} ${face}`} onClick={flip}>
             <div className={styles.coinHeads}>
-              <Image src={pieNumber} alt="3.14 coin" />
+              <Image src={pieNumber} alt={t("headsAlt")} />
             </div>
             <div className={styles.coinTails}>
-              <Image src={pieText} alt="Pie coin" />
+              <Image src={pieText} alt={t("tailsAlt")} />
             </div>
           </div>
         </>

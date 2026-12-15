@@ -1,13 +1,19 @@
+@use "@scss/mixins/typography";
+
 .intro {
   & > h1 {
     margin-top: 0;
+  }
+
+  a {
+    @include typography.textLink();
   }
 }
 
 .ambigramContainer {
   position: fixed;
   width: 100vw;
-  height: 100dvh;
+  height: 100svh;
   inset: 0;
   z-index: 0;
   pointer-events: none;

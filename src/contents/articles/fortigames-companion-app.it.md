@@ -598,7 +598,7 @@ Se vuoi provare l'app, ti basta usare il repo e seguire gli step per creare il t
 
 Dovrai accontentarti di un video, sorry...
 
-<iframe width="560" height="315" style="max-width:100%" src="https://www.youtube.com/embed/wRukdA-ZBAs?si=XfcuwSOwK7Syg9kO" title="Fortigames Companion App Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" style="max-width:100% !important;" src="https://www.youtube.com/embed/wRukdA-ZBAs?si=XfcuwSOwK7Syg9kO" title="Fortigames Companion App Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 ## Conclusione
 

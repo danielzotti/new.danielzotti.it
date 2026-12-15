@@ -1,11 +1,164 @@
 @use "@scss/variables";
-.wrapper {
+
+.footer {
   position: relative;
-  z-index: 1;
-  text-align: center;
-  padding: variables.$margin-default;
+  z-index: 10;
   background-color: var(--footer-bg-color);
   color: var(--footer-text-color);
-  height: 50px;
-  border-top: 2px solid var(--footer-border-color);
+  padding: 64px 0 32px 0;
+  margin-top: clamp(60px, 8vw, 120px);
+  overflow: hidden;
+}
+
+.glowLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(108, 99, 255, 0.6) 30%,
+    rgba(0, 212, 255, 0.8) 50%,
+    rgba(255, 82, 119, 0.6) 70%,
+    transparent 100%
+  );
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 32px;
+}
+
+.branding {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.nameBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.name {
+  font-family: var(--font-family-display, sans-serif);
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: var(--gradient-hero);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.role {
+  font-family: var(--font-family-title, sans-serif);
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-secondary);
+  font-weight: 600;
+}
+
+.description {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted-color);
+  margin: 0;
+}
+
+.socialRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.socialBtn {
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all 0.25s var(--transition-smooth);
+
+  &:hover {
+    background: rgba(108, 99, 255, 0.2);
+    border-color: var(--accent-secondary);
+    color: var(--accent-secondary);
+    box-shadow: 0 0 16px rgba(0, 212, 255, 0.3);
+  }
+}
+
+.bottomBar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 28px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 13px;
+  color: var(--text-muted-color);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.policyLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: var(--border-radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted-color);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: all 0.25s var(--transition-smooth);
+
+  &:hover {
+    color: var(--accent-secondary);
+    background: rgba(108, 99, 255, 0.12);
+    border-color: var(--accent-secondary);
+    box-shadow: 0 0 16px rgba(0, 212, 255, 0.2);
+
+    .cookieIcon {
+      transform: scale(1.18) rotate(15deg);
+    }
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.cookieIcon {
+  display: inline-block;
+  font-size: 14px;
+  line-height: 1;
+  transition: transform 0.25s var(--transition-spring);
+}
+
+.policyText {
+  letter-spacing: 0.02em;
 }

@@ -1,12 +1,10 @@
-import "@scss/styles.scss";
-import { ReactNode } from "react";
-import { Navbar } from "src/components/navbar/navbar";
-import { config } from "src/config";
-import styles from "./layout.module.scss";
 import { Metadata } from "next";
-import { buildMetadata } from "src/utils/metadata";
-import { Locale } from "src/i18n";
 import { getTranslations } from "next-intl/server";
+import { ReactNode } from "react";
+import { config } from "src/config";
+import { Locale } from "src/i18n";
+import { buildMetadata } from "src/utils/metadata";
+import styles from "./layout.module.scss";
 
 export async function generateMetadata(props: {
   params: Promise<{ locale: Locale }>;
@@ -34,7 +32,6 @@ export default function AmbigramDemoLayout({
 }) {
   return (
     <div className={styles.pageContainer}>
-      <Navbar />
       <div className={styles.content}>{children}</div>
     </div>
   );

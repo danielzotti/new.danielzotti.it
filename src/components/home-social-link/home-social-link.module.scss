@@ -1,18 +1,68 @@
-.social {
-  font-size: clamp(60px, 4vw, 120px);
-  margin-bottom: 30px;
-  border: 0;
+.cardWrapper {
+  width: 100%;
+  display: flex;
+  min-width: 0;
+}
 
-  @media (min-width: 400px) {
-    margin-bottom: 0;
+.socialCard {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text-color);
+  padding: 16px clamp(8px, 1.2vw, 16px);
+  border-radius: var(--border-radius);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.25s var(--transition-smooth);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  &:hover {
+    color: var(--accent-secondary);
+    border-color: var(--border-hover);
+    box-shadow: 0 8px 30px rgba(108, 99, 255, 0.2);
+    transform: translateY(-4px);
+
+    .iconCircle {
+      background: rgba(0, 212, 255, 0.15);
+      border-color: var(--accent-secondary);
+      color: var(--accent-secondary);
+    }
   }
 }
 
+.iconCircle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+  transition: all 0.25s var(--transition-smooth);
+}
+
 .icon {
-  margin-bottom: 1vw;
+  width: 24px;
+  height: 24px;
 }
 
 .name {
-  font-size: clamp(13px, 2vw, 25px);
-  margin: 0;
+  font-family: var(--font-family-title, sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  padding: 0 4px;
 }

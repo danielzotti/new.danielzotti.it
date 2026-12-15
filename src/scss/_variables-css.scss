@@ -5,38 +5,77 @@
 
   //STRUCTURE
   --html-min-width: 300px;
+  --max-content-width: 1280px;
 
   --cursor-default: default;
   --cursor-pointer: pointer;
 
-  //COLORS
-  --black: #000;
-  --black-light: #0f0f0f;
-  --white: #fff;
-  --white-dark: #d0d0d0;
-  --gray-dark: #151515;
-  --gray-light: #c5c4c5;
-  --blue: #2daae1;
-  --red: #c80012; //#d70d1f;
+  //BASE PALETTE
+  --black: #000000;
+  --black-deep: #050508;
+  --black-rich: #0a0a0f;
+  --black-surface: #12121a;
+  --black-card: #181824;
+  --black-card-hover: #222234;
+
+  --white: #ffffff;
+  --white-soft: #f5f5fa;
+  --white-dark: #d8d8e6;
+  --gray-dark: #12121a;
+  --gray-medium: #525266;
+  --gray-light: #9494a8;
+
+  //BRAND & PERFORMANCE COLORS (Code & Stage)
+  --accent-primary: #6c63ff;     // Electric Violet (Creativity / Theater)
+  --accent-secondary: #00d4ff;   // Cyan Tech (Code / Engineering)
+  --accent-cyan: #00d4ff;
+  --accent-violet: #6c63ff;
+  --accent-warm: #ff5277;        // Stage Coral / Spotlight Red
+  --accent-gold: #ffd159;        // Stage Gold / Spotlight
+  --accent-green: #00e599;
+
+  //GRADIENTS
+  --gradient-hero: linear-gradient(135deg, #6c63ff 0%, #00d4ff 100%);
+  --gradient-stage: linear-gradient(135deg, #ff5277 0%, #ffd159 100%);
+  --gradient-code: linear-gradient(135deg, #00d4ff 0%, #6c63ff 100%);
+  --gradient-glow: radial-gradient(circle at center, rgba(108, 99, 255, 0.22) 0%, transparent 70%);
+
+  --featured-badge-bg: linear-gradient(135deg, rgba(255, 82, 119, 0.2), rgba(255, 209, 89, 0.2));
+  --featured-badge-border: rgba(255, 209, 89, 0.4);
+  --featured-badge-color: #ffd159;
+  --featured-badge-shadow: 0 0 12px rgba(255, 209, 89, 0.15);
+
+  //LEGACY COMPAT COLORS
+  --blue: #00d4ff;
+  --blue-dark: #0099cc;
+  --blue-light: #6c63ff;
+  --red: #ff5277;
 
   --link-color: inherit;
 
   //FONTS
-  --font-family-title: Exo, Georgia, serif;
-  --font-family-text: "Roboto Condensed", Verdana, Helvetica, Arial, sans-serif;
+  --font-family-display: "Syne", sans-serif;
+  --font-family-title: "Space Grotesk", sans-serif;
+  --font-family-text: "Inter", sans-serif;
 
-  //MARGINS
-  --margin-small: 5px;
-  --margin-default: 15px;
-  --margin-medium: 30px;
-  --margin-big: 60px;
+  //MARGINS & SPACING
+  --margin-small: 6px;
+  --margin-default: 16px;
+  --margin-medium: 32px;
+  --margin-big: 64px;
+  --margin-huge: 96px;
 
-  //BORDERS
-  --border-radius: 10px;
+  //BORDERS & RADIUS
+  --border-radius-sm: 8px;
+  --border-radius: 14px;
+  --border-radius-lg: 24px;
+  --border-radius-pill: 9999px;
 
   //TRANSITIONS
-  --transition-duration: 0.2s;
-  --navbar-transition-duration: 0.5s;
+  --transition-duration: 0.25s;
+  --navbar-transition-duration: 0.4s;
+  --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 [data-theme="light"] {

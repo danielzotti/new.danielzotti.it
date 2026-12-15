@@ -1,7 +1,28 @@
 .back {
-  padding-block: 30px;
+  padding-bottom: 20px;
+  position: sticky;
+  top: 75px;
+  z-index: 100;
 
   > a {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: var(--border-radius-pill);
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: all 0.25s var(--transition-smooth);
+
+    &:hover {
+      background: var(--text-bg-color);
+      border-color: var(--accent-secondary);
+      color: var(--accent-secondary);
+      transform: translateX(-4px);
+    }
   }
 }

@@ -7,6 +7,7 @@ import danielValentinesDay from "public/static/valentines-day/valentines-day.png
 import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHeart } from "@fortawesome/free-solid-svg-icons";
+import { useTranslations } from "next-intl";
 
 const isValentinesDay = (): boolean => {
   const month = DateTime.now().month;
@@ -19,6 +20,7 @@ const isValentinesDay = (): boolean => {
 };
 
 export const ValentinesDay = () => {
+  const t = useTranslations("easterEggs.valentinesDay");
   const [isActive, setIsActive] = useState<boolean>(false);
 
   const toggleValentinesDay = () => {
@@ -45,9 +47,7 @@ export const ValentinesDay = () => {
           <FontAwesomeIcon icon={faHeart} className={styles.heartLeft} />
           <Image
             src={danielValentinesDay}
-            alt="Daniel Zotti wishes you a merry Valentine's Day!"
-            rel="preload"
-            priority
+            alt={t("imageAlt")}
             className={styles.daniel}
             onClick={toggleValentinesDay}
           />

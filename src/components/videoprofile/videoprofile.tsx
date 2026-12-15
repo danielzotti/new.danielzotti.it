@@ -12,6 +12,15 @@ import {
 } from "../../utils/ghostbusters";
 import { isXmasTime } from "../../utils/xmas";
 
+declare module "react" {
+  interface VideoHTMLAttributes<T> {
+    fetchPriority?: "high" | "low" | "auto";
+  }
+  interface LinkHTMLAttributes<T> {
+    fetchPriority?: "high" | "low" | "auto";
+  }
+}
+
 const GHOSTBUSTERS_TAP_TARGET = 8;
 
 export const Videoprofile = () => {
@@ -49,10 +58,24 @@ export const Videoprofile = () => {
   }, []);
 
   useEffect(() => {
-    // NOTE: this useEffect + useState is necessary to change URLs on the client side
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setCanShowVideoSource(true);
-  }, [setCanShowVideoSource]);
+    const node = video.current;
+    if (!node) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setCanShowVideoSource(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   const onVideoprofileTap = () => {
     tapCountRef.current += 1;
@@ -97,23 +120,35 @@ so that it still shows the animation! 😈 It's not as performant as the video, 
   }, [consoleCool, profileUrl, canShowVideoSource]);
 
   return (
-    <video
-      ref={video}
-      autoPlay
-      loop={profileUrl.isLoop}
-      playsInline
-      poster={profileUrl.jpg}
-      muted
-      // controls
-      className="videoprofile"
-      onPointerDown={onVideoprofileTap}
-    >
-      {canShowVideoSource && (
-        <>
-          <source type="video/webm" src={profileUrl.webm} />
-          <source type="video/mp4" src={profileUrl.mp4} />
-        </>
-      )}
-    </video>
+    <>
+      <link
+        rel="preload"
+        as="image"
+        href={profileUrl.jpg}
+        fetchPriority="high"
+      />
+      <video
+        ref={video}
+        width={220}
+        height={293.33}
+        autoPlay
+        fetchPriority="high"
+        loop={profileUrl.isLoop}
+        playsInline
+        preload="none"
+        poster={profileUrl.jpg}
+        muted
+        // controls
+        className="videoprofile"
+        onPointerDown={onVideoprofileTap}
+      >
+        {canShowVideoSource && (
+          <>
+            <source type="video/webm" src={profileUrl.webm} />
+            <source type="video/mp4" src={profileUrl.mp4} />
+          </>
+        )}
+      </video>
+    </>
   );
 };

@@ -1,38 +1,92 @@
 @use "@scss/variables";
+@use "@scss/mixins/typography";
 
 .contentWrapper {
-  display: grid;
-  gap: 3vw;
-  grid-template-areas:
-    "metadata"
-    "content";
-  @media (min-width: variables.$md-min) {
-    grid-template-areas: "content metadata";
-    grid-template-columns: 3fr 1fr;
-  }
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin: 24px auto 0 auto;
 }
 
 .metadata {
-  grid-area: metadata;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 14px;
+  color: var(--text-muted-color);
+}
+
+.date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .content {
-  grid-area: content;
-  overflow-x: hidden;
+  line-height: 1.8;
+  font-size: 18px;
+  color: var(--text-color);
 
-  & > h1:first-child {
-    margin-top: 0;
+  a {
+    @include typography.textLink();
   }
-}
 
-.tags,
-.date {
-  font-size: clamp(0.75em, 2vw, 25px);
-  margin-bottom: 1vw;
-  word-break: break-word;
+  h1 {
+    font-family: var(--font-family-display, sans-serif);
+    font-size: clamp(30px, 4.5vw, 48px);
+    font-weight: 800;
+    margin-top: 0;
+    margin-bottom: 24px;
+    line-height: 1.15;
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 
-  @media (max-width: variables.$sm-max) {
-    display: inline-block;
-    margin-right: 5px;
+  h2 {
+    font-family: var(--font-family-title, sans-serif);
+    font-size: clamp(24px, 3.2vw, 32px);
+    font-weight: 700;
+    margin-top: 48px;
+    margin-bottom: 16px;
+    color: var(--text-color-secondary);
+  }
+
+  h3 {
+    font-size: clamp(20px, 2.5vw, 26px);
+    margin-top: 36px;
+    margin-bottom: 14px;
+  }
+
+  p {
+    margin-bottom: 24px;
+  }
+
+  img {
+    border-radius: var(--border-radius);
+    margin: 24px 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  pre {
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    margin: 0;
+    border: 1px solid var(--border-subtle);
+  }
+
+  iframe {
+    max-width: 100%;
   }
 }

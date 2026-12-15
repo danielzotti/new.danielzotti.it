@@ -1,6 +1,6 @@
 {
   "name": "daniel-zotti-next",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack -p 3087",
@@ -37,7 +37,7 @@
     "react-syntax-highlighter": "^16.1.1",
     "sass": "^1.61.0",
     "serve": "^14.2.1",
-    "sharp": "^0.32.1",
+    "sharp": "^0.35.4",
     "typescript": "5.7.3"
   },
   "devDependencies": {
@@ -58,7 +58,7 @@
   },
   "overrides": {
     "next": {
-      "postcss": "8.5.16"
+      "postcss": "8.5.26"
     },
     "@rollup/plugin-terser": {
       "serialize-javascript": "7.0.7"

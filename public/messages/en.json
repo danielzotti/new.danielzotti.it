@@ -4,32 +4,62 @@
     "whoAmI": "Who the heck is 👨‍💻 ",
     "whoAmIName": "Daniel Zotti",
     "whoAmIQuestion": "?!",
-    "webDev": "I type letters and numbers on my keyboard developing web apps with",
+    "bioIntro": "Daniel Zotti has been a software engineer for nearly 20 years, specializing in frontend since way back in 2013.",
+    "bioCreative": "He calls himself a <i><b>Creative Web Developer</b></i> because he loves bringing a spark of originality to the various projects he is involved in and to the <krazydev>KrazyDev FVG</krazydev> community he is part of.",
+    "bioCareer": "Throughout his career he has seen it all: from a 5-person company to the IT department of a hospital, all the way to a multinational with 20,000 employees, without missing the “classic” freelance year.",
+    "bioBitrock": "Since 2021 he has been working in the front-end area at <bitrock>Bitrock</bitrock>, a consulting company based in Milan that pays him 💰 to type letters and numbers on his keyboard and build apps for the web.",
+    "bioStage": "Outside the office, he hits the stage as a theatrical improviser with 🎭 <improvvisamente>Improvvisamente</improvvisamente>, enjoys acting in murder mystery dinners with 🕵️ <indiziosi>Indiziosi</indiziosi>, and poses as a stand-up comedian with 🎤 <ginComici>Gin Comici</ginComici>.",
+    "bioPodcast": "Together with <stefano>Stefano</stefano>, he hosts <shiftati>Shiftati di Testa</shiftati>: the podcast the web has been waiting for (even if the web does not know it yet)!",
+    "bioCode": "Technologies he usually works with are ",
     "javascript": "JavaScript/Typescript",
     "css": "CSS/SCSS",
     "angular": "Angular",
     "react": "React",
     "and": "and",
     "vue": "VueJs",
-    "rxjs": "I love RxJs and functional programming, and I'm really curious about the latest Browser APIs.",
-    "bitrock": "Bitrock",
-    "bittrockText": "gives me money 💰 to do the stuff I wrote above.",
-    "spareTime": "In my spare time I do ",
+    "spareTime": "In his spare time he does ",
     "aLot": "a lot",
-    "spareTimeEnd": "of stuff, this is why a need a ",
+    "spareTimeEnd": "of stuff, which is why he needs a ",
     "dedicatedPage": "dedicated page",
     "cvTitle": "Need my 💼 CV?",
     "cvEnLabel": "English",
     "cvItLabel": "Italiano",
     "socialTitle": "Time for 🕵 stalking?",
     "sectionsTitle": "Want 📖 more contents?",
-    "themeTitle": "Do you prefer dark or light mode?",
+    "themeTitle": "Dark or light mode?",
     "themeText": "Just click on your preference",
     "themeSmall": "(...but choose wisely)!",
     "blog": "Blog",
     "projects": "Projects",
     "openSource": "Open source",
-    "skills": "Skills"
+    "skills": "Skills",
+    "splitTag": "Dual identity",
+    "byDay": "By day",
+    "byDayTitle": "Engineering & Web",
+    "byNight": "By night",
+    "byNightTitle": "Comedy & Creativity",
+    "bentoTag": "Portfolio & Articles",
+    "blogSubtitle": "Articles on frontend engineering, performance, and modern browser APIs.",
+    "projectsSubtitle": "Creative experiments, interactive web apps and side projects.",
+    "openSourceSubtitle": "Libraries, scripts and repositories shared with the developer community.",
+    "cvTag": "Curriculum",
+    "socialTag": "Networking",
+    "themeTag": "Vibe",
+    "heroAvailable": "Available for Talks & Creative Ventures",
+    "heroExploreProjects": "Explore Projects",
+    "heroAwardTag": "Creative Technologist • Awwwards Spirit",
+    "statsTag": "By The Numbers",
+    "statsTitle": "Two decades of code, stage & laughter",
+    "statYears": "Years of Coding Experience",
+    "statYearsSub": "Web engineering",
+    "statShows": "Improv & Comedy",
+    "statShowsSub": "Theatre, murder mystery & stand up comedy",
+    "statTalks": "Articles & Talks",
+    "statTalksSub": "KrazyDev & tech community",
+    "statPodcast": "Podcast that no one knew they needed",
+    "statPodcastSub": "Shiftati di Testa",
+    "cvUpdated": "Updated PDF",
+    "cvDownloadNow": "Download CV"
   },
   "navbar": {
     "aboutMe": "About me",
@@ -37,18 +67,25 @@
     "projects": "Projects",
     "openSource": "Open Source",
     "homeTitle": "Go to home page",
-    "hamburger": "Toggle menu"
+    "hamburger": "Toggle menu",
+    "home": "Home",
+    "navigation": "Navigation",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "theme": "Theme"
   },
   "aboutPage": {
     "title": "About Me",
     "metaDescription": "Daniel Zotti: software engineer and creative performer in Trieste.",
     "aboutMeTitle": "About Me",
+    "heroTag": "Biography & Highlights",
     "subtitle": "Software Engineer & Creative Performer in Trieste.",
     "description1": "If you are looking for a traditional, code-confined software engineer in Trieste, Italy, you might be in the wrong place.",
     "description2Start": "I define myself as a ",
     "description2Bold": "serial experience seeker",
     "description2End": "convinced that life should be lived firsthand and that the only way to grow is to constantly challenge myself.",
     "quote": "✨ Here is what drives my creativity and everyday life when I am not writing production-ready code. ✨",
+    "act1": "Act I",
     "stageHeading": "🤩 On the stage",
     "stageSectionIntro": "The stage is my best training ground for stress management, public speaking, and rapid problem solving. Every show sharpens the same skills I bring to software engineering.",
     "theatreImprovisation": "🎭 Theatre improvisation",
@@ -59,6 +96,7 @@
     "murderMysteryDinnersText": "I collaborate as an actor with Gli Indiziosi, blending theatre and immersive audience interaction to solve mysteries between dinner courses.",
     "airBandChampion": "🎸 Air Band champion",
     "airBandChampionText": "Alongside my group Ban Halen, I won the historic 2012 Air Band Contest at Round Midnight / Stazione Rogers with epic mash-ups.",
+    "act2": "Act II",
     "creativeLabHeading": "🧪 Creative Tech Lab",
     "creativeLabIntro": "My technical background has always been fueled by artistic curiosity. In my digital lab I mix code, visuals, and storytelling to create interactive experiences.",
     "musicFirstMindset": "🎹 Music-first mindset",
@@ -69,20 +107,22 @@
     "creativeCodeText": "I build playful digital experiments like the Meteoropathic Website, the Fake 3D Website, and Slide Roulette.",
     "podcasting": "🎙️ Podcasting & branding",
     "podcastingText": "I co-host Shiftati di Testa with Stefano, discussing tech, culture, and odd life questions.",
+    "act3": "Act III",
     "triestineHeartHeading": "♥️ Triestine Heart",
     "triestineHeartIntro": "Trieste is part of my identity. I love local traditions that blend irony, community spirit, and a healthy dose of playful madness.",
     "olimpiadeDelleClanfe": "💦 Olimpiade delle Clanfe",
     "olimpiadeDelleClanfeText": "Olimpiade dele Clanfe is a historic and eccentric water-splashing and diving competition in Trieste, where the biggest splash and funniest sketch take the crown.",
     "rampigataSanta": "⛰️ Rampigada Santa",
     "rampigataSantaText": "Rampigada Santa is a grueling 2 km vertical uphill race in Trieste that I complete on foot, often handing out cold beers for moral support along the way.",
-    "muggiaCarNival": "🎭 Muggia Carnival & flashmobs",
+    "muggiaCarnival": "🎭 Muggia Carnival & flashmobs",
     "muggiaCarnivalText": "I join Muggia's traditional Carnival with satirical costumes inspired by current events, and I am also guilty of participating in pop-powered flashmobs in downtown Trieste.",
     "inVento": "🌬️ InVento Trieste",
     "inVentoText": "In 2017, I won the InVento Trieste competition by designing the city tourism logo, slogan \"We are inTRIESTEing\", and promotional video.",
+    "act4": "Act IV",
     "eventsHeading": "🎉 360° Event Planner & Sports",
     "eventsIntro": "I enjoy designing events that connect people and create memorable moments. Sports, games, and collective experiences are a natural extension of how I work and live.",
-    "giuochiSenzaSperanze": "🍀 Giochi Senza Speranze",
-    "giuochiSenzaSperanzaText": "An annual goliardic multi-sport tournament (from basketball to beer pong) that I founded in 2018 to celebrate my first 10,000 days of life.",
+    "giochiSenzaSperanze": "🍀 Giochi Senza Speranze",
+    "giochiSenzaSperanzaText": "An annual goliardic multi-sport tournament (from basketball to beer pong) that I founded in 2018 to celebrate my first 10,000 days of life. For those who remember it, it's kind of like “Games Without Borders”, but with more beer and fewer rules.",
     "improboraFestival": "🌪️ ImproBora Festival",
     "improboraFestivalText": "ImproBora is a theatre improvisation festival in Trieste that I've co-organized since 2025: workshops led by international teachers, dinners in beautiful locations, amazing shows, with a touch of \"morbin\".",
     "corporateTeamBuilding": "🤝 Corporate team building",
@@ -101,6 +141,7 @@
     "title": "Projects",
     "description": "Some of my personal projects, old websites, useful tools, and interactive games.",
     "teaserTitles": {
+      "fatturaElettronicaViewerPdf": "Electronic Invoice Viewer & PDF",
       "asciiSmuggler": "ASCII Smuggler",
       "tabuu": "Tabuu",
       "singHit": "Sing (h)it!",
@@ -118,6 +159,7 @@
       "carnivalAperitif": "Carnival aperitif"
     },
     "teaserDescriptions": {
+      "fatturaElettronicaViewerPdf": "A Chrome extension to view Electronic Invoices on your device in a simple and secure way.",
       "asciiSmuggler": "Convert ASCII text to Unicode Tag Characters which ends up as invisible text, or decode hidden tags.",
       "tabuu": "My favorite card game, but to play online!",
       "singHit": "\"Sing(h)it! The H is silent. U are not!\" is an engaging party game designed to test your musical knowledge and quick thinking! Gather your friends, challenge them to sing songs containing specific words, and see who can reach the top of the leaderboard.",
@@ -140,15 +182,23 @@
       "imageAlt": "Daniel's ambigram",
       "jsonLdName": "Ambigram Generator",
       "jsonLdDescription": "An interactive Ambigram Generator tool that allows generating custom typographic ambigrams dynamically."
-    }
+    },
+    "featuredProject": "Featured",
+    "headerTag": "Creative Lab & Experiments",
+    "viewProject": "View project"
   },
   "blog": {
     "title": "Blog",
-    "description": "Articles on topics related to computer science and who knows what else."
+    "description": "Articles on topics related to computer science and who knows what else.",
+    "featuredArticle": "Featured article",
+    "headerTag": "Dev Journal & Articles",
+    "readArticle": "Read article"
   },
   "openSource": {
     "title": "Open Source",
-    "description": "A selection of my open-source repositories, which you can always find on GitHub."
+    "description": "A selection of my open-source repositories, which you can always find on GitHub.",
+    "headerTag": "GitHub & Community",
+    "viewRepo": "View repository"
   },
   "openSourceRepo": {
     "updatedAt": "Last update at",
@@ -170,6 +220,12 @@
     "page_suffix": "page!",
     "easter_egg": "It's a pointless page, but you can be happy because you've found one of the many Easter eggs I've left all over the website!",
     "detective": "If you feel like reaching me out to tell me that you are a good detective 🕵️‍♂️, I'll be happy to hear it!"
+  },
+  "nolan": {
+    "heading": "Nolan",
+    "message": "You just found Nolan's page! Get ready to view the website in IMAX mode!",
+    "activate_imax": "Enable IMAX",
+    "deactivate_imax": "Disable IMAX"
   },
   "asciiSmuggler": {
     "title": "ASCII Smuggler",
@@ -220,10 +276,60 @@
     "pngGenerationError": "Unable to generate PNG from QR Code.",
     "customLogoAlt": "Custom logo"
   },
+  "aprilsFool": {
+    "stopChaos": "Stop the April's Fool chaos",
+    "flipBack": "Click to flip the world back"
+  },
+  "easterEggs": {
+    "easter": {
+      "greeting": "Happy Easter!"
+    },
+    "halloween": {
+      "deactivate": "Deactivate Halloween effect"
+    },
+    "konamiCrt": {
+      "title": "You hit the Konami code!",
+      "historyLink": "Discover the history of the Konami Code",
+      "deactivate": "Deactivate CRT effect"
+    },
+    "pieDay": {
+      "hideCoin": "Hide pie coin!",
+      "headsAlt": "3.14 coin",
+      "tailsAlt": "Pie coin"
+    },
+    "valentinesDay": {
+      "imageAlt": "Daniel Zotti wishes you a merry Valentine's Day!"
+    },
+    "womensDay": {
+      "linkTitle": "International Women's Day",
+      "imageAlt": "Daniel Zotti celebrates International Women's Day!"
+    },
+    "ghostbusters": {
+      "logoAlt": "Ghostbusters logo",
+      "dialogTitle": "Today is Ghostbusters Day!",
+      "dialogText": "Ready to catch Slimer? Press OK to fire up the proton beam.",
+      "confirm": "Ok",
+      "shootAria": "Shoot the proton beam at Slimer",
+      "catchAria": "Catch Slimer",
+      "release": "Release Slimer",
+      "disable": "Disable Ghostbusters mode",
+      "slimerAlt": "Slimer",
+      "trapAlt": "Ghostbusters trap"
+    }
+  },
   "cookieManager": {
     "close": "Close",
     "reject": "Reject",
     "accept": "Accept",
     "text": "I personally love cookies 🍪 but not everyone has a sweet tooth like me! With the buttons below you can accept the <policyLink>Cookie policy</policyLink> or reject it. I encourage you to accept it, since I only use the Google Analytics cookie to better understand user behavior on my website. Thanks! 🥹"
+  },
+  "themeSelector": {
+    "title": "Selected theme is {theme}. Click to change it!",
+    "themes": {
+      "dark": "dark",
+      "light": "light",
+      "os default": "default",
+      "nineties": "nineties"
+    }
   }
 }

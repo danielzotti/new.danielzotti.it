@@ -1,6 +1,6 @@
 .pageContainer {
   max-height: 100dvh;
-  height: 100dvh;
+  height: calc(100dvh - 86px);
   overflow: hidden;
   display: flex;
   flex-direction: column;

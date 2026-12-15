@@ -1,138 +1,517 @@
 @use "@scss/layout";
 @use "@scss/variables";
+@use "@scss/mixins/typography";
 
 .pageContainer {
-  min-height: calc(100dvh - 50px);
-  padding-bottom: 50px;
+  min-height: 100dvh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 40px;
+  overflow-x: clip;
 }
 
 .contentContainer {
   @extend .container;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-.section {
-  margin-block: clamp(70px, 6vw, 150px);
+// Section Headers
+.sectionHeader {
   text-align: center;
-}
-
-.statementsContainer {
-  @extend .section;
-  margin-top: 20px;
-
-  > h2 {
-    margin-top: 0;
-  }
-}
-
-.statementContainer {
-  margin-bottom: clamp(35px, 5vw, 100px);
-
-  & :global(.svg-inline--fa) {
-    margin-inline: 5px;
-  }
-}
-
-.item {
-  white-space: nowrap;
-}
-
-.sections {
-  @extend .section;
-}
-
-.sectionList {
-  display: grid;
-  gap: 3vw;
-  justify-content: center;
-  margin: 0 auto;
-  max-width: 150px;
-  @media (min-width: 500px) {
-    max-width: clamp(500px, 45vw, 800px);
-    grid-template-columns: 150px 150px 150px;
-  }
-  @media (min-width: variables.$container-sm-min) {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    justify-content: stretch;
-    align-items: stretch;
-    //font-size: clamp(25px, 3vw, 40px);
-  }
-}
-
-.cvSection {
-  @extend .section;
-}
-
-.cvList {
-  max-width: clamp(250px, 40vw, 600px);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3vw;
-}
-
-.cv {
+  margin-bottom: clamp(32px, 5vw, 64px);
   display: flex;
-  position: relative;
-  border: 1px solid var(--text-color);
-  border-radius: var(--border-radius);
-  overflow: hidden;
-  outline: 2px solid transparent;
-  transition:
-    outline-color var(--transition-duration) ease-in-out,
-    transform var(--transition-duration) ease-in-out;
-
-  &:hover,
-  &:focus,
-  &:active {
-    outline: 2px solid var(--accent-color);
-    transform: rotate(-3deg);
-  }
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
 }
 
-.cvLanguage {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(-45deg);
-  width: 200%;
-  padding: 10px;
-  border: 1px solid;
-  background: var(--cv-language-bg-color);
-  color: var(--cv-language-text-color);
-  text-align: center;
-  font-size: clamp(20px, 3vw, 40px);
-  font-family: var(--font-family-text);
+.sectionTag {
+  font-family: var(--font-family-title, sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--accent-secondary);
   text-transform: uppercase;
-  font-weight: 600;
 }
 
-.stalkingSection {
-  @extend .section;
+.sectionTitle {
+  font-family: var(--font-family-display, sans-serif);
+  font-size: clamp(28px, 4.5vw, 48px);
+  font-weight: 800;
+  margin: 0;
+  color: var(--text-color-secondary);
+  letter-spacing: -0.01em;
 }
 
-.stalkingList {
+// ==========================================
+// 0. STATS / METRICS SECTION
+// ==========================================
+.statsSection {
+  margin: clamp(40px, 6vw, 90px) 0 clamp(60px, 8vw, 120px) 0;
+  position: relative;
+}
+
+// ==========================================
+// 1. SPLIT SECTION (WHO AM I)
+// ==========================================
+.splitSection {
+  scroll-margin-top: clamp(80px, 12vh, 110px);
+  margin: clamp(60px, 8vw, 120px) 0;
+}
+
+.splitHeading {
+  font-family: var(--font-family-display, sans-serif);
+  font-size: clamp(28px, 4.5vw, 52px);
+  font-weight: 800;
+  margin: 0;
+  color: var(--text-color-secondary);
+  text-align: center;
+}
+
+.splitColumns {
   display: grid;
-  justify-items: center;
-  gap: 4vw;
-  max-width: 80%;
-  margin: 0 auto;
+  grid-template-columns: 1fr;
+  gap: clamp(24px, 3vw, 40px);
+  align-items: stretch;
 
-  @media (min-width: 300px) {
+  @media (min-width: 1200px) {
     grid-template-columns: 1fr 1fr;
   }
+}
 
-  @media (min-width: 500px) {
-    grid-template-columns: 1fr 1fr 1fr;
+.splitColumn {
+  display: flex;
+}
+
+.splitCard {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 4vw, 44px);
+  border-radius: var(--border-radius-lg);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s var(--transition-smooth);
+
+  &:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 20px 50px -10px rgba(108, 99, 255, 0.25);
   }
 }
 
-.themeContainer {
-  @extend .section;
+.splitCardCode {
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-code);
+  }
 }
 
-.theme {
-  margin: variables.$margin-default auto;
-  display: inline-block;
-  font-size: clamp(55px, 5vw, 80px);
+.splitCardStage {
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-stage);
+  }
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.cardHeaderIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--border-radius);
+  background: rgba(0, 212, 255, 0.12);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  color: #00d4ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+
+  &.iconStage {
+    background: rgba(255, 82, 119, 0.12);
+    border-color: rgba(255, 82, 119, 0.3);
+    color: #ff5277;
+  }
+}
+
+.cardRoleTag {
+  font-family: var(--font-family-title, sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--accent-secondary);
+
+  &.tagStage {
+    color: var(--accent-warm);
+  }
+}
+
+.cardTitle {
+  margin: 2px 0 0 0;
+  font-family: var(--font-family-title, sans-serif);
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: 700;
+  color: var(--text-color-secondary);
+}
+
+.cardBodyText {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-color);
+  margin-bottom: 24px;
+
+  a {
+    @include typography.textLink();
+  }
+}
+
+.infoBox {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--border-radius);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 24px;
+  font-size: 14px;
+  line-height: 1.55;
+
+  p {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  a {
+    @include typography.textLink();
+  }
+}
+
+.infoBoxIcon {
+  font-size: 18px;
+  color: var(--accent-secondary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.infoBoxStage {
+  .infoBoxIcon {
+    color: var(--accent-warm);
+  }
+}
+
+.techStack {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.techStackLabel {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted-color);
+}
+
+.techPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.techPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--border-radius-pill);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-color);
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(108, 99, 255, 0.15);
+    border-color: var(--accent-secondary);
+    transform: translateY(-2px);
+  }
+}
+
+.aboutCtaBox {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.spareTimeText {
+  font-size: 15px;
+  margin: 0;
+  color: var(--text-color);
+}
+
+.aboutMeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent-warm);
+  font-family: var(--font-family-title, sans-serif);
+  font-weight: 700;
+  font-size: 15px;
+  border: none;
+  transition: transform 0.25s ease;
+
+  &:hover {
+    color: #ff7594;
+    transform: translateX(6px);
+  }
+}
+
+// ==========================================
+// 2. BENTO EXPLORE SECTION
+// ==========================================
+.exploreSection {
+  margin: clamp(60px, 8vw, 120px) 0;
+}
+
+.bentoGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.bentoItem {
+  display: flex;
+}
+
+// ==========================================
+// 3. CV SECTION
+// ==========================================
+.cvSection {
+  margin: clamp(60px, 8vw, 120px) 0;
+}
+
+.cvGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(24px, 4vw, 40px);
+  max-width: 780px;
+  margin: 0 auto;
+
+  @media (min-width: 600px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.cvCardWrapper {
+  display: flex;
+}
+
+.cvTilt {
+  width: 100%;
+}
+
+.cvCard {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  text-decoration: none;
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.35);
+  position: relative;
+  transition: all 0.3s var(--transition-smooth);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -100%;
+    background: linear-gradient(
+      115deg,
+      transparent 35%,
+      rgba(255, 255, 255, 0.12) 48%,
+      rgba(0, 212, 255, 0.2) 50%,
+      rgba(255, 82, 119, 0.2) 52%,
+      transparent 65%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transform: rotate(25deg);
+    transition:
+      opacity 0.4s ease,
+      transform 0.6s ease;
+  }
+
+  &:hover {
+    border-color: var(--accent-secondary);
+    box-shadow: 0 20px 50px -10px rgba(0, 212, 255, 0.35);
+
+    &::after {
+      opacity: 1;
+      transform: rotate(25deg) translateY(-30%);
+    }
+
+    .cvImage {
+      transform: scale(1.05);
+    }
+
+    .cvOverlay {
+      opacity: 1;
+    }
+  }
+}
+
+.cvBadge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  padding: 4px 10px;
+  border-radius: var(--border-radius-pill);
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-family-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffd159;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.cvImageHolder {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 326 / 420;
+  background: #11111a;
+}
+
+.cvImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.4s var(--transition-smooth);
+}
+
+.cvOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 13, 0.75);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #ffffff;
+  font-family: var(--font-family-title, sans-serif);
+  font-weight: 700;
+  font-size: 16px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.downloadIcon {
+  font-size: 28px;
+  color: var(--accent-secondary);
+}
+
+.cvLabelRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.flagIcon {
+  font-size: 20px;
+}
+
+.cvLabelText {
+  font-family: var(--font-family-title, sans-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-color-secondary);
+}
+
+// ==========================================
+// 4. STALKING / SOCIAL SECTION
+// ==========================================
+.stalkingSection {
+  margin: clamp(60px, 8vw, 120px) 0;
+  width: 100%;
+}
+
+.stalkingGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 16px);
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+
+  @media (min-width: 540px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  
+}
+
+// ==========================================
+// 5. THEME SECTION
+// ==========================================
+.themeSection {
+  margin: clamp(60px, 8vw, 120px) 0 40px 0;
+}
+
+.themeSubtitle {
+  font-size: 16px;
+  color: var(--text-muted-color);
+  margin: 0;
+}
+
+.themeBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }

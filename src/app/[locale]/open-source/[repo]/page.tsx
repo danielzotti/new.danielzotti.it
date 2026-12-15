@@ -16,6 +16,7 @@ import { buildMetadata } from "src/utils/metadata";
 import { toFormattedDate, toFormattedDateTime } from "src/utils/date";
 import { getTranslations } from "next-intl/server";
 import { getOpenSourceRepoCard } from "src/utils/open-source";
+import { localizePath } from "src/i18n";
 import styles from "./page.module.scss";
 
 export const dynamic = "force-static";
@@ -52,16 +53,77 @@ export default async function RepoPage(props: {
   params: Promise<{ repo: string; locale: string }>;
 }) {
   const params = await props.params;
-  const t = await getTranslations({ locale: params.locale, namespace: "openSourceRepo" });
-  const tOpenSource = await getTranslations({ locale: params.locale, namespace: "openSource" });
+  const t = await getTranslations({
+    locale: params.locale,
+    namespace: "openSourceRepo",
+  });
+  const tOpenSource = await getTranslations({
+    locale: params.locale,
+    namespace: "openSource",
+  });
 
   const repo = getOpenSourceRepoCard(params.repo);
 
   if (!repo) {
     return notFound();
   }
+
+  const repoUrl = `${config.baseUrl}${localizePath(`/open-source/${params.repo}`, params.locale as "en" | "it")}`;
+
+  const softwareSourceCodeJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: repo.name,
+    description: repo.description,
+    url: repoUrl,
+    codeRepository: repo.html_url,
+    author: {
+      "@type": "Person",
+      "@id": `${config.baseUrl}/#person`,
+      name: "Daniel Zotti",
+    },
+    dateCreated: repo.created_at,
+    dateModified: repo.updated_at,
+    keywords: repo.topics?.length ? repo.topics.join(", ") : undefined,
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: params.locale === "en" ? "Home" : "Home",
+        item: `${config.baseUrl}${localizePath("/", params.locale as "en" | "it")}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: tOpenSource("title"),
+        item: `${config.baseUrl}${localizePath(config.urls.openSource, params.locale as "en" | "it")}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: repo.name,
+        item: repoUrl,
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(softwareSourceCodeJsonLd),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <BackButton path={config.urls.openSource} text={tOpenSource("title")} />
       <div className={styles.contentWrapper}>
         <div className={styles.content}>
@@ -94,34 +156,41 @@ export default async function RepoPage(props: {
         <div className={styles.metadata}>
           {repo.created_at && (
             <p>
-              <FontAwesomeIcon icon={faCalendar} />{" "}
+              <FontAwesomeIcon icon={faCalendar} aria-label="Created date" />{" "}
               {toFormattedDate(repo.created_at, params.locale as "en" | "it")}
             </p>
           )}
           {repo.homepage && (
             <p>
               <Link href={repo.homepage} target="_blank">
-                <FontAwesomeIcon icon={faArrowUpRightFromSquare} /> {t("homepage")}
+                <FontAwesomeIcon
+                  icon={faArrowUpRightFromSquare}
+                  aria-label="Opens homepage in new window"
+                />{" "}
+                {t("homepage")}
               </Link>
             </p>
           )}
           {repo.html_url && (
             <p>
               <Link href={repo.html_url} target="_blank">
-                <FontAwesomeIcon icon={faGithub} /> GitHub
+                <FontAwesomeIcon
+                  icon={faGithub}
+                  aria-label="GitHub repository link"
+                />{" "}
+                GitHub
               </Link>
             </p>
           )}
           {!!repo.readme && <p>{repo.description}</p>}
           {repo.topics && repo.topics.length > 0 && (
             <p className={styles.topics}>
-              <FontAwesomeIcon icon={faTags} />
+              <FontAwesomeIcon icon={faTags} aria-label="Topics" />
               &nbsp;{repo.topics.join(", ")}
             </p>
           )}
         </div>
       </div>
-      {/*<pre style={{ maxWidth: '100%', overflow: 'auto' }}>{JSON.stringify(repo, null, 2)}</pre>*/}
     </>
   );
 }

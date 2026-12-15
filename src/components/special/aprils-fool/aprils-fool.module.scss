@@ -9,8 +9,8 @@
   pointer-events: none;
   scale: 0;
   transition:
-    opacity 0.5s ease-in-out,
-    scale 0.5s ease-in-out;
+    opacity 0.5s ease-in-out 3s,
+    scale 0.5s ease-in-out 3s;
 }
 
 .text {
@@ -58,7 +58,7 @@
 }
 
 .textMain {
-  font-size: 18px;
+  font-size: 15px;
   line-height: 1.1;
   font-weight: 800;
   text-transform: uppercase;

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Metadata } from "next";
 import { config } from "src/config";
 import { InternalPageLayout } from "src/shared/layouts/internal-page-layout/internal-page-layout";
@@ -6,6 +7,9 @@ import { buildMetadata } from "src/utils/metadata";
 import { getTranslations } from "next-intl/server";
 import { Locale } from "src/i18n";
 import styles from "./page.module.scss";
+import { ScrollReveal } from "src/components/scroll-reveal/scroll-reveal";
+import { TiltCard } from "src/components/tilt-card/tilt-card";
+import { GradientText } from "src/components/gradient-text/gradient-text";
 
 export async function generateMetadata(props: {
   params: Promise<{ locale: string }>;
@@ -39,7 +43,7 @@ export default async function AboutMePage(props: {
       stageImprovisation: (
         <>
           Dal 2022 faccio improvvisazione teatrale a Trieste con{" "}
-          <Link href="https://www.improvvisamente.info/" target="_blank">
+          <Link href="https://www.improvvisamente.info/" target="_blank" rel="noopener noreferrer">
             Improvvisamente Trieste APS
           </Link>
           : un&#39;associazione fantastica che mi tiene presente, reattivo e
@@ -49,7 +53,7 @@ export default async function AboutMePage(props: {
       stageStandup: (
         <>
           Faccio parte dei{" "}
-          <Link href="https://www.gincomici.it" target="_blank">
+          <Link href="https://www.gincomici.it" target="_blank" rel="noopener noreferrer">
             Gin Comici
           </Link>{" "}
           e nelle nostre serate nei locali in FVG introduco i comici e porto
@@ -59,7 +63,7 @@ export default async function AboutMePage(props: {
       stageMurder: (
         <>
           Collaboro come attore con{" "}
-          <Link href="https://www.indiziosi.it" target="_blank">
+          <Link href="https://www.indiziosi.it" target="_blank" rel="noopener noreferrer">
             Gli Indiziosi
           </Link>
           , unendo teatro e interazione con il pubblico per risolvere misteri
@@ -72,6 +76,7 @@ export default async function AboutMePage(props: {
           <Link
             href="https://youtu.be/vlEJ2PjwD9c?si=6U711-Pd85GigaTL&t=28"
             target="_blank"
+            rel="noopener noreferrer"
           >
             Air Band Contest
           </Link>{" "}
@@ -85,6 +90,7 @@ export default async function AboutMePage(props: {
           <Link
             href="https://meteoropathic-website.danielzotti.it"
             target="_blank"
+            rel="noopener noreferrer"
           >
             Meteoropathic Website
           </Link>
@@ -92,11 +98,12 @@ export default async function AboutMePage(props: {
           <Link
             href="https://danielzotti.github.io/fake-3d-website-next"
             target="_blank"
+            rel="noopener noreferrer"
           >
             Fake 3D Website
           </Link>
           ,{" "}
-          <Link href="https://slide-roulette.danielzotti.it" target="_blank">
+          <Link href="https://slide-roulette.danielzotti.it" target="_blank" rel="noopener noreferrer">
             Slide Roulette
           </Link>{" "}
           e molti altri che potete trovare nei miei{" "}
@@ -107,7 +114,7 @@ export default async function AboutMePage(props: {
       creativePodcasting: (
         <>
           Co-conduco{" "}
-          <Link href="https://www.shiftatiditesta.it" target="_blank">
+          <Link href="https://www.shiftatiditesta.it" target="_blank" rel="noopener noreferrer">
             Shiftati di Testa
           </Link>{" "}
           con Stefano, parlando di tecnologia, leadership, crescita personale e
@@ -119,6 +126,7 @@ export default async function AboutMePage(props: {
           <Link
             href="https://www.spiz.it/olimpiadi-dele-clanfe"
             target="_blank"
+            rel="noopener noreferrer"
           >
             Olimpiade dele Clanfe
           </Link>{" "}
@@ -128,7 +136,7 @@ export default async function AboutMePage(props: {
       ),
       triesteRampigada: (
         <>
-          <Link href="https://www.spiz.it/rampigada-santa" target="_blank">
+          <Link href="https://www.spiz.it/rampigada-santa" target="_blank" rel="noopener noreferrer">
             Rampigada Santa
           </Link>{" "}
           è una durissima corsa di 2 km in salita a Trieste: la faccio a piedi
@@ -139,7 +147,7 @@ export default async function AboutMePage(props: {
       triesteCarnival: (
         <>
           Partecipo al{" "}
-          <Link href="https://www.carnevaldemuja.com/" target="_blank">
+          <Link href="https://www.carnevaldemuja.com/" target="_blank" rel="noopener noreferrer">
             Carnevale di Muggia
           </Link>{" "}
           con costumi satirici ispirati all&#39;attualità, e sì: ho preso parte
@@ -154,6 +162,7 @@ export default async function AboutMePage(props: {
           <Link
             href="https://www.youtube.com/watch?v=TNriqgg1a_Y"
             target="_blank"
+            rel="noopener noreferrer"
           >
             video
           </Link>{" "}
@@ -162,7 +171,7 @@ export default async function AboutMePage(props: {
       ),
       eventsImprobora: (
         <>
-          <Link href="https://improbora.improvvisamente.info" target="_blank">
+          <Link href="https://improbora.improvvisamente.info" target="_blank" rel="noopener noreferrer">
             ImproBora
           </Link>{" "}
           è un festival di improvvisazione teatrale a Trieste che co-organizzo
@@ -171,6 +180,7 @@ export default async function AboutMePage(props: {
           <Link
             href="https://dialetticon.blogspot.com/2011/01/morbin.html"
             target="_blank"
+            rel="noopener noreferrer"
           >
             <em>&#34;morbin&#34;</em>
           </Link>
@@ -182,7 +192,7 @@ export default async function AboutMePage(props: {
           Ho progettato format coinvolgenti come <strong>Fortigames</strong>{" "}
           (torneo multisport aziendale) e <strong>Fortitudex</strong> (gioco
           aziendale interattivo stile Pokemon) per{" "}
-          <Link href="https://fortitudegroup.it/" target="_blank">
+          <Link href="https://fortitudegroup.it/" target="_blank" rel="noopener noreferrer">
             Fortitude Group
           </Link>
           .
@@ -191,7 +201,7 @@ export default async function AboutMePage(props: {
       eventsSports: (
         <>
           Dopo oltre 20 anni di calcio a 11 agonistico con l&#39;
-          <Link href="http://esperia.danielzotti.it" target="_blank">
+          <Link href="http://esperia.danielzotti.it" target="_blank" rel="noopener noreferrer">
             Esperia
           </Link>{" "}
           e 2 anni di tennis tavolo, oggi mi tengo in forma camminando per
@@ -204,7 +214,7 @@ export default async function AboutMePage(props: {
         <>
           Since 2022, I have been actively practicing theatre improvisation in
           Trieste with{" "}
-          <Link href="https://www.improvvisamente.info/" target="_blank">
+          <Link href="https://www.improvvisamente.info/" target="_blank" rel="noopener noreferrer">
             Improvvisamente Trieste APS
           </Link>
           : a fantastic association that keeps me present, reactive, and fully
@@ -214,7 +224,7 @@ export default async function AboutMePage(props: {
       stageStandup: (
         <>
           I am an active performer and host in{" "}
-          <Link href="https://www.gincomici.it" target="_blank">
+          <Link href="https://www.gincomici.it" target="_blank" rel="noopener noreferrer">
             Gin Comici
           </Link>
           , presenting comedians and delivering original monologues across FVG
@@ -224,7 +234,7 @@ export default async function AboutMePage(props: {
       stageMurder: (
         <>
           I collaborate as an actor with{" "}
-          <Link href="https://www.indiziosi.it" target="_blank">
+          <Link href="https://www.indiziosi.it" target="_blank" rel="noopener noreferrer">
             Gli Indiziosi
           </Link>
           , blending theatre and immersive audience interaction to solve
@@ -237,6 +247,7 @@ export default async function AboutMePage(props: {
           <Link
             href="https://youtu.be/vlEJ2PjwD9c?si=6U711-Pd85GigaTL&t=28"
             target="_blank"
+            rel="noopener noreferrer"
           >
             2012 Air Band Contest
           </Link>{" "}
@@ -249,6 +260,7 @@ export default async function AboutMePage(props: {
           <Link
             href="https://meteoropathic-website.danielzotti.it"
             target="_blank"
+            rel="noopener noreferrer"
           >
             Meteoropathic Website
           </Link>
@@ -256,11 +268,12 @@ export default async function AboutMePage(props: {
           <Link
             href="https://danielzotti.github.io/fake-3d-website-next"
             target="_blank"
+            rel="noopener noreferrer"
           >
             Fake 3D Website
           </Link>
           , and{" "}
-          <Link href="https://slide-roulette.danielzotti.it" target="_blank">
+          <Link href="https://slide-roulette.danielzotti.it" target="_blank" rel="noopener noreferrer">
             Slide Roulette
           </Link>
           .
@@ -269,7 +282,7 @@ export default async function AboutMePage(props: {
       creativePodcasting: (
         <>
           I co-host{" "}
-          <Link href="https://www.shiftatiditesta.it" target="_blank">
+          <Link href="https://www.shiftatiditesta.it" target="_blank" rel="noopener noreferrer">
             Shiftati di Testa
           </Link>{" "}
           with Stefano, discussing tech, culture, and odd life questions.
@@ -280,6 +293,7 @@ export default async function AboutMePage(props: {
           <Link
             href="https://www.spiz.it/olimpiadi-dele-clanfe"
             target="_blank"
+            rel="noopener noreferrer"
           >
             Olimpiade dele Clanfe
           </Link>{" "}
@@ -289,7 +303,7 @@ export default async function AboutMePage(props: {
       ),
       triesteRampigada: (
         <>
-          <Link href="https://www.spiz.it/rampigada-santa" target="_blank">
+          <Link href="https://www.spiz.it/rampigada-santa" target="_blank" rel="noopener noreferrer">
             Rampigada Santa
           </Link>{" "}
           is a grueling 2 km vertical uphill race in Trieste that I complete on
@@ -299,7 +313,7 @@ export default async function AboutMePage(props: {
       triesteCarnival: (
         <>
           I join{" "}
-          <Link href="https://www.carnevaldemuja.com/" target="_blank">
+          <Link href="https://www.carnevaldemuja.com/" target="_blank" rel="noopener noreferrer">
             Muggia&#39;s traditional Carnival
           </Link>{" "}
           with satirical costumes inspired by current events, and I am also
@@ -314,6 +328,7 @@ export default async function AboutMePage(props: {
           <Link
             href="https://www.youtube.com/watch?v=TNriqgg1a_Y"
             target="_blank"
+            rel="noopener noreferrer"
           >
             video
           </Link>
@@ -322,7 +337,7 @@ export default async function AboutMePage(props: {
       ),
       eventsImprobora: (
         <>
-          <Link href="https://improbora.improvvisamente.info" target="_blank">
+          <Link href="https://improbora.improvvisamente.info" target="_blank" rel="noopener noreferrer">
             ImproBora
           </Link>{" "}
           is a theatre improvisation festival in Trieste that I&#39;ve
@@ -331,6 +346,7 @@ export default async function AboutMePage(props: {
           <Link
             href="https://dialetticon.blogspot.com/2011/01/morbin.html"
             target="_blank"
+            rel="noopener noreferrer"
           >
             <em>&#34;morbin&#34;</em>
           </Link>
@@ -342,7 +358,7 @@ export default async function AboutMePage(props: {
           I designed engaging event formats such as <strong>Fortigames</strong>{" "}
           (a multi-sport company tournament) and <strong>Fortitudex</strong> (an
           interactive Pokemon-style corporate game) for{" "}
-          <Link href="https://fortitudegroup.it/" target="_blank">
+          <Link href="https://fortitudegroup.it/" target="_blank" rel="noopener noreferrer">
             Fortitude Group
           </Link>
           .
@@ -351,7 +367,7 @@ export default async function AboutMePage(props: {
       eventsSports: (
         <>
           After 20+ years of competitive soccer with{" "}
-          <Link href="http://esperia.danielzotti.it" target="_blank">
+          <Link href="http://esperia.danielzotti.it" target="_blank" rel="noopener noreferrer">
             Esperia
           </Link>{" "}
           and a 2-year stint in table tennis, I now keep fit with walks through
@@ -362,152 +378,224 @@ export default async function AboutMePage(props: {
     },
   }[locale];
 
-  const stageHighlights = [
+  const sections = [
     {
-      title: t("theatreImprovisation"),
-      text: l.stageImprovisation,
+      act: t("act1"),
+      title: t("stageHeading"),
+      intro: t("stageSectionIntro"),
+      accent: "stage",
+      items: [
+        {
+          title: t("theatreImprovisation"),
+          text: l.stageImprovisation,
+          imageSrc: "/static/about-me/daniel-zotti-improv.jpg",
+        },
+        {
+          title: t("standUpComedy"),
+          text: l.stageStandup,
+          imageSrc: "/static/about-me/daniel-zotti-stand-up-comedy6.jpg",
+        },
+        {
+          title: t("murderMysteryDinners"),
+          text: l.stageMurder,
+          imageSrc: "/static/about-me/daniel-zotti-murder-mistery-dinner.jpg",
+        },
+        {
+          title: t("airBandChampion"),
+          text: l.stageAirBand,
+          imageSrc: "/static/about-me/daniel-zotti-air-band2.jpg",
+        },
+      ],
     },
     {
-      title: t("standUpComedy"),
-      text: l.stageStandup,
+      act: t("act2"),
+      title: t("creativeLabHeading"),
+      intro: t("creativeLabIntro"),
+      accent: "code",
+      items: [
+        {
+          title: t("musicFirstMindset"),
+          text: t("musicFirstText"),
+          imageSrc: "/static/about-me/daniel-zotti-music.jpg",
+        },
+        {
+          title: t("videoProduction"),
+          text: t("videoProductionText"),
+          imageSrc: "/static/about-me/daniel-zotti-shorts.jpg",
+        },
+        {
+          title: t("creativeCoding"),
+          text: l.creativeCoding,
+          imageSrc: "/static/about-me/daniel-zotti-creative-web-dev3.jpg",
+        },
+        {
+          title: t("podcasting"),
+          text: l.creativePodcasting,
+          imageSrc: "/static/about-me/daniel-zotti-shiftati.jpg",
+        },
+      ],
     },
     {
-      title: t("murderMysteryDinners"),
-      text: l.stageMurder,
+      act: t("act3"),
+      title: t("triestineHeartHeading"),
+      intro: t("triestineHeartIntro"),
+      accent: "hero",
+      items: [
+        {
+          title: t("olimpiadeDelleClanfe"),
+          text: l.triesteClanfe,
+          imageSrc: "/static/about-me/daniel-zotti-olimpiade-dele-clanfe.jpg",
+        },
+        {
+          title: t("rampigataSanta"),
+          text: l.triesteRampigada,
+          imageSrc: "/static/about-me/daniel-zotti-rampigada-santa.jpg",
+        },
+        {
+          title: t("muggiaCarnival"),
+          text: l.triesteCarnival,
+          imageSrc: "/static/about-me/daniel-zotti-carnival3.jpg",
+        },
+        {
+          title: t("inVento"),
+          text: l.triesteInVento,
+          imageSrc: "/static/about-me/daniel-zotti-intriesteing.jpg",
+        },
+      ],
     },
     {
-      title: t("airBandChampion"),
-      text: l.stageAirBand,
-    },
-  ];
-
-  const creativeLabHighlights = [
-    {
-      title: t("musicFirstMindset"),
-      text: t("musicFirstText"),
-    },
-    {
-      title: t("videoProduction"),
-      text: t("videoProductionText"),
-    },
-    {
-      title: t("creativeCoding"),
-      text: l.creativeCoding,
-    },
-    {
-      title: t("podcasting"),
-      text: l.creativePodcasting,
-    },
-  ];
-
-  const triesteHighlights = [
-    {
-      title: t("olimpiadeDelleClanfe"),
-      text: l.triesteClanfe,
-    },
-    {
-      title: t("rampigataSanta"),
-      text: l.triesteRampigada,
-    },
-    {
-      title: t("muggiaCarNival"),
-      text: l.triesteCarnival,
-    },
-    {
-      title: t("inVento"),
-      text: l.triesteInVento,
-    },
-  ];
-
-  const eventsAndSportHighlights = [
-    {
-      title: t("giuochiSenzaSperanze"),
-      text: t("giuochiSenzaSperanzaText"),
-    },
-    {
-      title: t("improboraFestival"),
-      text: l.eventsImprobora,
-    },
-    {
-      title: t("corporateTeamBuilding"),
-      text: l.eventsCorporate,
-    },
-    {
-      title: t("sportsAndFitness"),
-      text: l.eventsSports,
+      act: t("act4"),
+      title: t("eventsHeading"),
+      intro: t("eventsIntro"),
+      accent: "stage",
+      items: [
+        {
+          title: t("giochiSenzaSperanze"),
+          text: (
+            <>
+              {locale === "it" ? (
+                <>
+                  Un torneo multisport goliardico annuale (dal basket al beer pong)
+                  che ho fondato nel 2018 per celebrare i miei primi 10.000 giorni
+                  di vita. Per chi se li ricorda, è una specie di{" "}
+                  <a
+                    href="https://it.wikipedia.org/wiki/Giochi_senza_frontiere"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Giochi Senza Frontiere
+                  </a>
+                  , ma con più birra e meno regole.
+                </>
+              ) : (
+                <>
+                  An annual goliardic multi-sport tournament (from basketball to
+                  beer pong) that I founded in 2018 to celebrate my first 10,000
+                  days of life. For those who remember it, it&apos;s kind of like{" "}
+                  <a
+                    href="https://en.wikipedia.org/wiki/Jeux_sans_fronti%C3%A8res"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Jeux sans frontières
+                  </a>
+                  , but with more beer and fewer rules.
+                </>
+              )}
+            </>
+          ),
+          imageSrc: "/static/about-me/daniel-zotti-giochi-senza-speranze.jpg",
+        },
+        {
+          title: t("improboraFestival"),
+          text: l.eventsImprobora,
+          imageSrc: "/static/about-me/daniel-zotti-improbora-2025.jpg",
+        },
+        {
+          title: t("corporateTeamBuilding"),
+          text: l.eventsCorporate,
+          imageSrc: "/static/about-me/daniel-zotti-fortitude.jpg",
+        },
+        {
+          title: t("sportsAndFitness"),
+          text: l.eventsSports,
+          imageSrc: "/static/about-me/daniel-zotti-esperia.jpg",
+        },
+      ],
     },
   ];
 
   return (
     <InternalPageLayout>
-      <div className={styles.about}>
-        <header className={styles.hero}>
-          <h1>{t("aboutMeTitle")}</h1>
-          <p className={styles.subtitle}>
-            <strong>Daniel Zotti</strong>: {t("subtitle")}
-          </p>
-          <p>{t("description1")}</p>
-          <p>
-            {t("description2Start")}
-            <em>
-              <strong>{t("description2Bold")}</strong>
-            </em>{" "}
-            {t("description2End")}
-          </p>
-          <p className={styles.quote}>{t("quote")}</p>
-        </header>
+      <div className={styles.aboutPage}>
+        {/* HERO SECTION */}
+        <ScrollReveal direction="up">
+          <header className={styles.hero}>
+            <span className={styles.heroTag}>{t("heroTag")}</span>
+            <h1 className={styles.heroTitle}>
+              <GradientText gradient="hero">{t("aboutMeTitle")}</GradientText>
+            </h1>
+            <p className={styles.subtitle}>
+              <strong>Daniel Zotti</strong>: {t("subtitle")}
+            </p>
+            <div className={styles.bioIntroBlock}>
+              <p>{t("description1")}</p>
+              <p>
+                {t("description2Start")}
+                <span className={styles.highlightBadge}>
+                  {t("description2Bold")}
+                </span>{" "}
+                {t("description2End")}
+              </p>
+            </div>
+            <div className={styles.quoteBlock}>
+              <p className={styles.quote}>{t("quote")}</p>
+            </div>
+          </header>
+        </ScrollReveal>
 
-        <section className={styles.section}>
-          <h2>{t("stageHeading")}</h2>
-          <p className={styles.sectionIntro}>{t("stageSectionIntro")}</p>
-          <div className={styles.grid}>
-            {stageHighlights.map((item) => (
-              <article className={styles.card} key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
+        {/* ACTS NARRATIVE SECTIONS */}
+        {sections.map((sec, secIdx) => (
+          <section key={sec.act} className={styles.actSection}>
+            <ScrollReveal direction="up">
+              <div className={styles.actHeader}>
+                <span className={styles.actBadge}>{sec.act}</span>
+                <h2 className={styles.actTitle}>{sec.title}</h2>
+                <p className={styles.actIntro}>{sec.intro}</p>
+              </div>
+            </ScrollReveal>
 
-        <section className={styles.section}>
-          <h2>{t("creativeLabHeading")}</h2>
-          <p className={styles.sectionIntro}>{t("creativeLabIntro")}</p>
-          <div className={styles.grid}>
-            {creativeLabHighlights.map((item) => (
-              <article className={styles.card} key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className={styles.section}>
-          <h2>{t("triestineHeartHeading")}</h2>
-          <p className={styles.sectionIntro}>{t("triestineHeartIntro")}</p>
-          <div className={styles.grid}>
-            {triesteHighlights.map((item) => (
-              <article className={styles.card} key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className={styles.section}>
-          <h2>{t("eventsHeading")}</h2>
-          <p className={styles.sectionIntro}>{t("eventsIntro")}</p>
-          <div className={styles.grid}>
-            {eventsAndSportHighlights.map((item) => (
-              <article className={styles.card} key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
+            <div className={styles.cardGrid}>
+              {sec.items.map((item, itemIdx) => (
+                <ScrollReveal
+                  key={item.title}
+                  direction="up"
+                  delayMs={itemIdx * 80}
+                  className={styles.cardWrapper}
+                >
+                  <TiltCard maxTilt={5} className={styles.tiltCard}>
+                    <article className={styles.card}>
+                      <div className={styles.imageHolder}>
+                        <Image
+                          src={item.imageSrc}
+                          alt={item.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 420px"
+                          className={styles.cardImage}
+                        />
+                        <div className={styles.imageOverlay} />
+                      </div>
+                      <div className={styles.cardContent}>
+                        <h3 className={styles.cardTitle}>{item.title}</h3>
+                        <div className={styles.cardText}>{item.text}</div>
+                      </div>
+                    </article>
+                  </TiltCard>
+                </ScrollReveal>
+              ))}
+            </div>
+          </section>
+        ))}
       </div>
     </InternalPageLayout>
   );

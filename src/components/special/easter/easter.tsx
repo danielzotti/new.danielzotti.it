@@ -3,6 +3,7 @@
 import styles from "./easter.module.scss";
 import { useEffect, useState } from "react";
 import { DateTime } from "luxon";
+import { useTranslations } from "next-intl";
 
 const easterDates = [
   "2024-03-31",
@@ -20,6 +21,7 @@ const isEaster = (): boolean => {
 };
 
 export const Easter = () => {
+  const t = useTranslations("easterEggs.easter");
   const [isActive, setIsActive] = useState<boolean>(false);
 
   const toggleEaster = () => {
@@ -43,7 +45,7 @@ export const Easter = () => {
       {isActive && (
         <div className={styles.wrapper}>
           <div className={styles.egg} onClick={toggleEaster}>
-            <div className={styles.text}>Happy Easter!</div>
+            <div className={styles.text}>{t("greeting")}</div>
           </div>
           <div className={styles.shadow}></div>
         </div>
